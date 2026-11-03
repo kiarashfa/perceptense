@@ -8,7 +8,7 @@
  *
  *   node visual/geometry.mjs <legacy.json> <ported.json> [tolerancePx]
  */
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 
 const [aFile, bFile, tolArg] = process.argv.slice(2);
@@ -55,7 +55,7 @@ const SNAPSHOT = () => {
   return out;
 };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
 await ctx.addInitScript(DETERMINISM);
 

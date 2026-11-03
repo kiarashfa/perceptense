@@ -8,7 +8,7 @@
  *
  *   node visual/shoot.mjs <label> <urlTemplateFile>
  */
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -55,7 +55,7 @@ const VIEWPORTS = [
 ];
 const THEMES = ['light', 'dark'];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 let shot = 0;
 const failures = [];
 

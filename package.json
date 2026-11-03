@@ -27,17 +27,18 @@
     "redirects": "python tools/build_redirects.py"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.4",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "astro": "^7.3.2",
     "fontkit": "2.0.4",
     "pagefind": "^1.5.2",
     "pixelmatch": "^7.1.0",
-    "playwright": "^1.56.1",
+    "playwright-core": "^1.64.1",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.6",
     "postcss-selector-parser": "^7.1.0",
-    "sharp": "0.35.4",
-    "typescript": "^5.9.3"
+    "sharp": "0.35.5",
+    "typescript": "^6.0.3"
   }
 }
