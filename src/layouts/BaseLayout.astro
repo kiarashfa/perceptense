@@ -16,8 +16,7 @@ interface Props {
   structuredData?: unknown[];
   bodyClass?: string;
   moduleId?: number;
-  /** Site-root-relative path of the 1200x630 social card; defaults to the site card. */
-  ogImage?: string;
+  /** Alt text of the social image (public/og-image.jpg, the same for every page). */
   ogImageAlt?: string;
   /** Keep the page out of search results and omit its canonical. */
   noindex?: boolean;
@@ -31,13 +30,13 @@ const {
   structuredData = [],
   bodyClass,
   moduleId,
-  ogImage = `${base}/og/site.png`,
   ogImageAlt = `${site.brand} — ${site.tagline}`,
   noindex = false,
 } = Astro.props;
 
 const canonical = new URL(pathname, Astro.site).href;
-const ogImageUrl = new URL(ogImage, Astro.site).href;
+// The one 1280x640 social image, written by `npm run brand`.
+const ogImageUrl = new URL(`${base}/og-image.jpg`, Astro.site).href;
 const analyticsId = GA_MEASUREMENT_ID;
 ---
 <!doctype html>
@@ -61,9 +60,9 @@ const analyticsId = GA_MEASUREMENT_ID;
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

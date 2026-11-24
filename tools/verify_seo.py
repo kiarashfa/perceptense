@@ -40,6 +40,31 @@ REQUIRED_META = [
 ]
 
 
+SOCIAL_IMAGE = f'{ORIGIN}{BASE}/og-image.jpg'
+SOCIAL_SIZE = (1280, 640)
+
+
+def jpeg_size(data: bytes) -> tuple[int, int] | None:
+    """Width and height from a JPEG's start-of-frame marker, or None if not a JPEG."""
+    if data[:2] != b'\xff\xd8':
+        return None
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            return None
+        marker = data[i + 1]
+        if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+            i += 2
+            continue
+        length = int.from_bytes(data[i + 2:i + 4], 'big')
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            height = int.from_bytes(data[i + 5:i + 7], 'big')
+            width = int.from_bytes(data[i + 7:i + 9], 'big')
+            return width, height
+        i += 2 + length
+    return None
+
+
 def strip_non_content(html: str) -> str:
     html = re.sub(r'<script[\s\S]*?</script>', '', html)
     return re.sub(r'<style[\s\S]*?</style>', '', html)
@@ -112,25 +137,30 @@ def main() -> int:
             if not re.search(pattern, html):
                 fail(f'missing {label}')
 
-        # --- social card is a real 1200x630 PNG in the build ---
+        # --- social image is the site's one 1280x640 JPEG, present in the build ---
         m = re.search(r'<meta property="og:image" content="([^"]*)"', html)
         if m:
             image = m.group(1)
             og_images.add(image)
             prefix = f'{ORIGIN}{BASE}/'
             file = DIST / image[len(prefix):] if image.startswith(prefix) else None
-            if file is None:
+            if image != SOCIAL_IMAGE:
+                fail(f'og:image is not {SOCIAL_IMAGE}: {image}')
+            elif file is None:
                 fail(f'og:image is not on this site: {image}')
             elif not file.is_file():
                 fail(f'og:image not in the build: {image}')
-            else:
-                head = file.read_bytes()[:24]
-                size = (int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big'))
-                if head[:8] != b'\x89PNG\r\n\x1a\n' or size != (1200, 630):
-                    fail(f'og:image is not a 1200x630 PNG: {image}')
-            if rel.startswith('modules/') and rel != 'modules':
-                if not image.endswith(f'/og/{rel.split("/", 1)[1]}.png'):
-                    fail(f'module page does not use its own card: {image}')
+            elif jpeg_size(file.read_bytes()) != SOCIAL_SIZE:
+                fail(f'og:image is not a {SOCIAL_SIZE[0]}x{SOCIAL_SIZE[1]} JPEG: {image}')
+            tw = re.search(r'<meta name="twitter:image" content="([^"]*)"', html)
+            if tw and tw.group(1) != image:
+                fail(f'twitter:image differs from og:image: {tw.group(1)}')
+        for prop, want in (('og:image:type', 'image/jpeg'),
+                           ('og:image:width', str(SOCIAL_SIZE[0])),
+                           ('og:image:height', str(SOCIAL_SIZE[1]))):
+            mm = re.search(rf'<meta property="{prop}" content="([^"]*)"', html)
+            if not mm or mm.group(1) != want:
+                fail(f'{prop} is {mm.group(1) if mm else "missing"}, expected {want}')
 
         # --- language ---
         if not re.search(r'<html[^>]*\blang="[a-z]{2}', html):
@@ -211,7 +241,7 @@ def main() -> int:
     print(f'unique descriptions: {len(descriptions)}')
     print(f'anchors checked    : {len(anchors)}')
     print(f'structured data    : ' + ', '.join(f'{k} x{v}' for k, v in sorted(ld_types.items())))
-    print(f'social cards       : {len(og_images)} distinct')
+    print(f'social images      : {len(og_images)} distinct')
     if terse:
         print(f'terse descriptions : {len(terse)} under {DESC_SOFT} chars '
               f'(accurate and unique, but worth expanding by hand)')
