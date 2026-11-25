@@ -42,7 +42,7 @@ def get(url: str, tries: int = 3) -> bytes | None:
 
 
 def fetch_flags() -> int:
-    codes = sorted(set(re.findall(r"iso:'([a-z]{2})'", DIPLOMACY.read_text(encoding='utf-8'))))
+    codes = sorted(set(re.findall(r"iso:\s*'([a-z]{2})'", DIPLOMACY.read_text(encoding='utf-8'))))
     FLAGS.mkdir(parents=True, exist_ok=True)
     got = skipped = failed = 0
     total = 0

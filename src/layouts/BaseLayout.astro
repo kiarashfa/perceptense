@@ -39,6 +39,7 @@ const canonical = new URL(pathname, Astro.site).href;
 const ogImageUrl = new URL(`${base}/og-image.jpg`, Astro.site).href;
 const analyticsId = GA_MEASUREMENT_ID;
 ---
+
 <!doctype html>
 <html lang={site.locale} data-theme="auto" data-module={moduleId ? String(moduleId) : undefined}>
   <head>
@@ -85,10 +86,16 @@ const analyticsId = GA_MEASUREMENT_ID;
 
     {analyticsId && (
       <>
-        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
+        ></script>
         <script is:inline define:vars={{ analyticsId }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag() { window.dataLayer.push(arguments); }
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
           gtag('js', new Date());
           gtag('config', analyticsId);
         </script>
@@ -97,7 +104,9 @@ const analyticsId = GA_MEASUREMENT_ID;
   </head>
 
   <body class={bodyClass}>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <SiteHeader />
     <slot name="before-main" />
     <main id="main">

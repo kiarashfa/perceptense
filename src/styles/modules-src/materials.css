@@ -1,167 +1,203 @@
+/* === PROPS GRID — responsive === */
+.props {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 560px) {
+  .props {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  .props {
+    grid-template-columns: 1fr;
+  }
+}
 
-    /* === PROPS GRID — responsive === */
-    .props {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    @media (max-width: 560px) {
-      .props { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 380px) {
-      .props { grid-template-columns: 1fr; }
-    }
+/* === Part A — 3-col responsive grid === */
+.parta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+@media (max-width: 580px) {
+  .parta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.bl {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  width: 140px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 10px;
+  line-height: 1.3;
+}
+@media (max-width: 480px) {
+  .bl {
+    width: 100px;
+    font-size: 10px;
+  }
+}
 
-    /* === Part A — 3-col responsive grid === */
-    .parta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 1rem;
-    }
-    @media (max-width: 580px) {
-      .parta-grid { grid-template-columns: 1fr; }
-    }
-    .bl {
-      font-size: 12px;
-      color: var(--color-text-secondary);
-      width: 140px;
-      flex-shrink: 0;
-      text-align: right;
-      padding-right: 10px;
-      line-height: 1.3;
-    }
-    @media (max-width: 480px) {
-      .bl { width: 100px; font-size: 10px; }
-    }
+/* === Phase diagram / SVG section labels === */
+.svg-caption {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
 
-    /* === Phase diagram / SVG section labels === */
-    .svg-caption {
-      font-size: 11px;
-      color: var(--color-text-tertiary);
-      text-align: center;
-      margin-top: 4px;
-      letter-spacing: 0.04em;
-    }
+/* === Thermal expansion calculator === */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 460px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.calc-result {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+.calc-result-note {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.compare-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  width: 130px;
+  flex-shrink: 0;
+}
+@media (max-width: 460px) {
+  .compare-label {
+    width: 90px;
+    font-size: 10px;
+  }
+}
+.compare-track {
+  flex: 1;
+  height: 14px;
+  background: var(--color-background-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.compare-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.compare-val {
+  font-size: 11px;
+  font-weight: 500;
+  width: 70px;
+  flex-shrink: 0;
+  text-align: right;
+  color: var(--color-text-primary);
+}
 
-    /* === Thermal expansion calculator === */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    @media (max-width: 460px) {
-      .calc-grid { grid-template-columns: 1fr; }
-    }
-    .calc-result {
-      background: var(--color-background-secondary);
-      border-radius: var(--border-radius-md);
-      padding: 10px 14px;
-      margin-top: 8px;
-    }
-    .calc-result-note { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.5; }
-    .compare-label {
-      font-size: 12px;
-      color: var(--color-text-secondary);
-      width: 130px;
-      flex-shrink: 0;
-    }
-    @media (max-width: 460px) {
-      .compare-label { width: 90px; font-size: 10px; }
-    }
-    .compare-track {
-      flex: 1;
-      height: 14px;
-      background: var(--color-background-secondary);
-      border-radius: 3px;
-      overflow: hidden;
-      position: relative;
-    }
-    .compare-fill {
-      height: 100%;
-      border-radius: 3px;
-      transition: width 0.4s ease;
-    }
-    .compare-val {
-      font-size: 11px;
-      font-weight: 500;
-      width: 70px;
-      flex-shrink: 0;
-      text-align: right;
-      color: var(--color-text-primary);
-    }
+/* === Recycling donut === */
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.donut-legend {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+}
 
-    /* === Recycling donut === */
-    .donut-wrap {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .donut-legend {
-      font-size: 12px;
-      color: var(--color-text-secondary);
-      line-height: 1.8;
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
+/* === Bonding types === */
+.bond-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+@media (max-width: 520px) {
+  .bond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
-    /* === Bonding types === */
-    .bond-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 1rem;
-    }
-    @media (max-width: 520px) {
-      .bond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    /* === Part G: sustainability scores === */
-    .sustain-row {
-      display: grid;
-      grid-template-columns: 130px 1fr 80px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-    @media (max-width: 460px) {
-      .sustain-row { grid-template-columns: 90px 1fr 55px; }
-    }
-    .sustain-track { height: 12px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; }
-    .sustain-fill  { height: 100%; border-radius: 3px; }
-    .sustain-val   { font-size: 11px; font-weight: 500; text-align: right; color: var(--color-text-secondary); }
+/* === Part G: sustainability scores === */
+.sustain-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 80px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+@media (max-width: 460px) {
+  .sustain-row {
+    grid-template-columns: 90px 1fr 55px;
+  }
+}
+.sustain-track {
+  height: 12px;
+  background: var(--color-background-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sustain-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+.sustain-val {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: right;
+  color: var(--color-text-secondary);
+}
 
 /* === Shared-ready extracted styles === */
 
 .bg-amber-500 {
-  background:#EF9F27;
+  background: #ef9f27;
 }
 
 .text-white {
-  color:#fff;
+  color: #fff;
 }
 
 /* === Module-specific extracted styles === */
 
 .property-desc {
-  font-size:12px;
-  color:var(--color-text-secondary);
-  line-height:1.6;
-  margin-bottom:8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 8px;
 }
 
 .property-item {
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
 }
 
 .property-value {
@@ -169,7 +205,7 @@
   color: var(--tint-color);
 }
 .property-value-green {
-  --tint-color: #3B6D11;
+  --tint-color: #3b6d11;
 }
 
 .property-value-amber {
@@ -177,15 +213,15 @@
 }
 
 .property-value-blue {
-  --tint-color: #185FA5;
+  --tint-color: #185fa5;
 }
 
 .property-value-indigo {
-  --tint-color: #534AB7;
+  --tint-color: #534ab7;
 }
 
 .property-value-red {
-  --tint-color: #791F1F;
+  --tint-color: #791f1f;
 }
 
 .property-value-brown {
@@ -196,39 +232,63 @@
    memory.md); each needs a lighter dark-mode partner. Compound selectors
    on the real class (not a bare html[data-theme] rule) so the module
    namespacer keeps the theme condition — see the module-12 note. */
-html[data-theme="dark"] .property-value-green  { --tint-color: #9FE1CB; }
-html[data-theme="dark"] .property-value-amber  { --tint-color: #F5C563; }
-html[data-theme="dark"] .property-value-blue   { --tint-color: #85B7EB; }
-html[data-theme="dark"] .property-value-indigo { --tint-color: #CECBF6; }
-html[data-theme="dark"] .property-value-red    { --tint-color: #F09595; }
-html[data-theme="dark"] .property-value-brown  { --tint-color: #EF9F27; }
+html[data-theme='dark'] .property-value-green {
+  --tint-color: #9fe1cb;
+}
+html[data-theme='dark'] .property-value-amber {
+  --tint-color: #f5c563;
+}
+html[data-theme='dark'] .property-value-blue {
+  --tint-color: #85b7eb;
+}
+html[data-theme='dark'] .property-value-indigo {
+  --tint-color: #cecbf6;
+}
+html[data-theme='dark'] .property-value-red {
+  --tint-color: #f09595;
+}
+html[data-theme='dark'] .property-value-brown {
+  --tint-color: #ef9f27;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .property-value-green  { --tint-color: #9FE1CB; }
-  html[data-theme="auto"] .property-value-amber  { --tint-color: #F5C563; }
-  html[data-theme="auto"] .property-value-blue   { --tint-color: #85B7EB; }
-  html[data-theme="auto"] .property-value-indigo { --tint-color: #CECBF6; }
-  html[data-theme="auto"] .property-value-red    { --tint-color: #F09595; }
-  html[data-theme="auto"] .property-value-brown  { --tint-color: #EF9F27; }
+  html[data-theme='auto'] .property-value-green {
+    --tint-color: #9fe1cb;
+  }
+  html[data-theme='auto'] .property-value-amber {
+    --tint-color: #f5c563;
+  }
+  html[data-theme='auto'] .property-value-blue {
+    --tint-color: #85b7eb;
+  }
+  html[data-theme='auto'] .property-value-indigo {
+    --tint-color: #cecbf6;
+  }
+  html[data-theme='auto'] .property-value-red {
+    --tint-color: #f09595;
+  }
+  html[data-theme='auto'] .property-value-brown {
+    --tint-color: #ef9f27;
+  }
 }
 
 .strength-insight {
-  background:var(--color-background-secondary);
-  border-radius:var(--border-radius-md);
-  padding:8px 10px;
-  font-size:11px;
-  color:var(--color-text-secondary);
-  line-height:1.5;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 
 .materials-media {
-  width:100%;
-  height:auto;
-  display:block;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .bb-style {
-  width:100%;
-  background:#A32D2D;
+  width: 100%;
+  background: #a32d2d;
 }
 
 .bb-data {
@@ -237,49 +297,49 @@ html[data-theme="dark"] .property-value-brown  { --tint-color: #EF9F27; }
 }
 
 .bb-concrete {
-  width:2%;
-  background:#E6F1FB;
-  border:0.5px solid #B5D4F4;
+  width: 2%;
+  background: #e6f1fb;
+  border: 0.5px solid #b5d4f4;
 }
 
 .bv-concrete {
-  color:#0C447C;
-  margin-left:4px;
-  font-size:10px;
+  color: #0c447c;
+  margin-left: 4px;
+  font-size: 10px;
 }
 
 .radar-layout {
-  display:flex;
-  align-items:flex-start;
-  gap:16px;
-  flex-wrap:wrap;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .radarsvg {
-  width:260px;
-  min-width:200px;
-  height:auto;
-  flex-shrink:0;
+  width: 260px;
+  min-width: 200px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .radardesc {
-  font-size:12px;
-  color:var(--color-text-secondary);
-  line-height:1.7;
-  flex:1;
-  min-width:160px;
-  padding-top:8px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  flex: 1;
+  min-width: 160px;
+  padding-top: 8px;
 }
 
 .showusecase-control {
-  font-size:12px;
-  padding:4px 12px;
+  font-size: 12px;
+  padding: 4px 12px;
 }
 
 .usecase-display {
-  font-size:13px;
-  color:var(--color-text-primary);
-  line-height:1.8;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.8;
 }
 
 .compare-fill-data {
@@ -288,34 +348,34 @@ html[data-theme="dark"] .property-value-brown  { --tint-color: #EF9F27; }
 }
 
 .compare-fill-invar {
-  width:1%;
-  background:#E6F1FB;
-  border:0.5px solid #B5D4F4;
+  width: 1%;
+  background: #e6f1fb;
+  border: 0.5px solid #b5d4f4;
 }
 
 .calc-button-cell {
-  display:flex;
-  align-items:flex-end;
+  display: flex;
+  align-items: flex-end;
 }
 
 .calcexpansion-control {
-  height:36px;
-  width:100%;
-  font-size:13px;
+  height: 36px;
+  width: 100%;
+  font-size: 13px;
 }
 
 .bonds-intro {
-  font-size:13px;
-  color:var(--color-text-secondary);
-  line-height:1.7;
-  margin-bottom:12px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
 }
 
 .bond-diagram {
-  width:100%;
-  height:auto;
-  display:block;
-  margin-bottom:8px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
 }
 
 .sustain-fill-data {
@@ -324,34 +384,34 @@ html[data-theme="dark"] .property-value-brown  { --tint-color: #EF9F27; }
 }
 
 .timber-nuance {
-  font-size:11px;
-  color:var(--color-text-secondary);
-  margin-top:8px;
-  line-height:1.5;
-  margin-bottom:0;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 8px;
+  line-height: 1.5;
+  margin-bottom: 0;
 }
 
 .plastics-donut {
-  width:140px;
-  height:140px;
-  flex-shrink:0;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
 }
 
 .legend-dot-recycled {
-  background:#1D9E75;
+  background: #1d9e75;
 }
 
 .plastics-caption {
-  margin-top:8px;
-  font-size:11px;
-  line-height:1.5;
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .comparator-selects {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-bottom:12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
 /* Additional semantic colours used as text/fill in the stress-strain
@@ -363,58 +423,215 @@ html[data-theme="dark"] .property-value-brown  { --tint-color: #EF9F27; }
    them into one value. Declared last in the file per the module-12/13
    lesson: a same-specificity tie goes to whichever rule is later in
    source order. */
-.mat-c-teal    { color: #085041; fill: #085041; stroke: #085041; }
-.mat-c-indigo2 { color: #3C3489; fill: #3C3489; stroke: #3C3489; }
-.mat-c-blue2   { color: #0C447C; fill: #0C447C; stroke: #0C447C; }
-.mat-c-blue3   { color: #185FA5; fill: #185FA5; stroke: #185FA5; }
-.mat-c-green2  { color: #27500A; fill: #27500A; stroke: #27500A; }
-.mat-c-red2    { color: #A32D2D; fill: #A32D2D; stroke: #A32D2D; }
-.mat-c-electron { color: #633806; fill: #633806; stroke: #633806; }
-.mat-c-caution  { color: #633806; fill: #633806; stroke: #633806; }
-.mat-c-green3   { color: #3B6D11; fill: #3B6D11; stroke: #3B6D11; }
-html[data-theme="dark"] .mat-c-teal     { color: #5DCAA5; fill: #5DCAA5; stroke: #5DCAA5; }
-html[data-theme="dark"] .mat-c-indigo2  { color: #CECBF6; fill: #CECBF6; stroke: #CECBF6; }
-html[data-theme="dark"] .mat-c-blue2    { color: #85B7EB; fill: #85B7EB; stroke: #85B7EB; }
-html[data-theme="dark"] .mat-c-blue3    { color: #85B7EB; fill: #85B7EB; stroke: #85B7EB; }
-html[data-theme="dark"] .mat-c-green2   { color: #9FE1CB; fill: #9FE1CB; stroke: #9FE1CB; }
-html[data-theme="dark"] .mat-c-red2     { color: #F09595; fill: #F09595; stroke: #F09595; }
-html[data-theme="dark"] .mat-c-electron { color: #EF9F27; fill: #EF9F27; stroke: #EF9F27; }
-html[data-theme="dark"] .mat-c-caution  { color: #F5C563; fill: #F5C563; stroke: #F5C563; }
-html[data-theme="dark"] .mat-c-green3   { color: #9FE1CB; fill: #9FE1CB; stroke: #9FE1CB; }
+.mat-c-teal {
+  color: #085041;
+  fill: #085041;
+  stroke: #085041;
+}
+.mat-c-indigo2 {
+  color: #3c3489;
+  fill: #3c3489;
+  stroke: #3c3489;
+}
+.mat-c-blue2 {
+  color: #0c447c;
+  fill: #0c447c;
+  stroke: #0c447c;
+}
+.mat-c-blue3 {
+  color: #185fa5;
+  fill: #185fa5;
+  stroke: #185fa5;
+}
+.mat-c-green2 {
+  color: #27500a;
+  fill: #27500a;
+  stroke: #27500a;
+}
+.mat-c-red2 {
+  color: #a32d2d;
+  fill: #a32d2d;
+  stroke: #a32d2d;
+}
+.mat-c-electron {
+  color: #633806;
+  fill: #633806;
+  stroke: #633806;
+}
+.mat-c-caution {
+  color: #633806;
+  fill: #633806;
+  stroke: #633806;
+}
+.mat-c-green3 {
+  color: #3b6d11;
+  fill: #3b6d11;
+  stroke: #3b6d11;
+}
+html[data-theme='dark'] .mat-c-teal {
+  color: #5dcaa5;
+  fill: #5dcaa5;
+  stroke: #5dcaa5;
+}
+html[data-theme='dark'] .mat-c-indigo2 {
+  color: #cecbf6;
+  fill: #cecbf6;
+  stroke: #cecbf6;
+}
+html[data-theme='dark'] .mat-c-blue2 {
+  color: #85b7eb;
+  fill: #85b7eb;
+  stroke: #85b7eb;
+}
+html[data-theme='dark'] .mat-c-blue3 {
+  color: #85b7eb;
+  fill: #85b7eb;
+  stroke: #85b7eb;
+}
+html[data-theme='dark'] .mat-c-green2 {
+  color: #9fe1cb;
+  fill: #9fe1cb;
+  stroke: #9fe1cb;
+}
+html[data-theme='dark'] .mat-c-red2 {
+  color: #f09595;
+  fill: #f09595;
+  stroke: #f09595;
+}
+html[data-theme='dark'] .mat-c-electron {
+  color: #ef9f27;
+  fill: #ef9f27;
+  stroke: #ef9f27;
+}
+html[data-theme='dark'] .mat-c-caution {
+  color: #f5c563;
+  fill: #f5c563;
+  stroke: #f5c563;
+}
+html[data-theme='dark'] .mat-c-green3 {
+  color: #9fe1cb;
+  fill: #9fe1cb;
+  stroke: #9fe1cb;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .mat-c-teal     { color: #5DCAA5; fill: #5DCAA5; stroke: #5DCAA5; }
-  html[data-theme="auto"] .mat-c-indigo2  { color: #CECBF6; fill: #CECBF6; stroke: #CECBF6; }
-  html[data-theme="auto"] .mat-c-blue2    { color: #85B7EB; fill: #85B7EB; stroke: #85B7EB; }
-  html[data-theme="auto"] .mat-c-blue3    { color: #85B7EB; fill: #85B7EB; stroke: #85B7EB; }
-  html[data-theme="auto"] .mat-c-green2   { color: #9FE1CB; fill: #9FE1CB; stroke: #9FE1CB; }
-  html[data-theme="auto"] .mat-c-red2     { color: #F09595; fill: #F09595; stroke: #F09595; }
-  html[data-theme="auto"] .mat-c-electron { color: #EF9F27; fill: #EF9F27; stroke: #EF9F27; }
-  html[data-theme="auto"] .mat-c-caution  { color: #F5C563; fill: #F5C563; stroke: #F5C563; }
-  html[data-theme="auto"] .mat-c-green3   { color: #9FE1CB; fill: #9FE1CB; stroke: #9FE1CB; }
+  html[data-theme='auto'] .mat-c-teal {
+    color: #5dcaa5;
+    fill: #5dcaa5;
+    stroke: #5dcaa5;
+  }
+  html[data-theme='auto'] .mat-c-indigo2 {
+    color: #cecbf6;
+    fill: #cecbf6;
+    stroke: #cecbf6;
+  }
+  html[data-theme='auto'] .mat-c-blue2 {
+    color: #85b7eb;
+    fill: #85b7eb;
+    stroke: #85b7eb;
+  }
+  html[data-theme='auto'] .mat-c-blue3 {
+    color: #85b7eb;
+    fill: #85b7eb;
+    stroke: #85b7eb;
+  }
+  html[data-theme='auto'] .mat-c-green2 {
+    color: #9fe1cb;
+    fill: #9fe1cb;
+    stroke: #9fe1cb;
+  }
+  html[data-theme='auto'] .mat-c-red2 {
+    color: #f09595;
+    fill: #f09595;
+    stroke: #f09595;
+  }
+  html[data-theme='auto'] .mat-c-electron {
+    color: #ef9f27;
+    fill: #ef9f27;
+    stroke: #ef9f27;
+  }
+  html[data-theme='auto'] .mat-c-caution {
+    color: #f5c563;
+    fill: #f5c563;
+    stroke: #f5c563;
+  }
+  html[data-theme='auto'] .mat-c-green3 {
+    color: #9fe1cb;
+    fill: #9fe1cb;
+    stroke: #9fe1cb;
+  }
 }
 
 /* Fixed dark text for the two data-bars whose literal background fails
    the default white .bv text (same reasoning as modules 9-12: the bar
    colour is fixed regardless of theme, so one dark value covers both). */
-.mat-bv-dark { color: #1a1a18; }
+.mat-bv-dark {
+  color: #1a1a18;
+}
 
 /* Decorative-only pairs (3:1, not 4.5:1) for bar/donut fills that don't
    carry their own text. */
-.mat-fill-amber   { background: #BA7517; fill: #BA7517; }
-.mat-fill-teal2   { background: #1D9E75; fill: #1D9E75; }
-.mat-fill-indigo  { background: #534AB7; fill: #534AB7; stroke: #534AB7; }
-.mat-fill-green1  { background: #4B9913; fill: #4B9913; }
-.mat-fill-green2  { background: #3B6D11; fill: #3B6D11; }
-html[data-theme="dark"] .mat-fill-amber   { background: #EF9F27; fill: #EF9F27; }
-html[data-theme="dark"] .mat-fill-teal2   { background: #5DCAA5; fill: #5DCAA5; }
-html[data-theme="dark"] .mat-fill-indigo  { background: #CECBF6; fill: #CECBF6; stroke: #CECBF6; }
-html[data-theme="dark"] .mat-fill-green1  { background: #9FE1CB; fill: #9FE1CB; }
-html[data-theme="dark"] .mat-fill-green2  { background: #C0DD97; fill: #C0DD97; }
-@media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .mat-fill-amber   { background: #EF9F27; fill: #EF9F27; }
-  html[data-theme="auto"] .mat-fill-teal2   { background: #5DCAA5; fill: #5DCAA5; }
-  html[data-theme="auto"] .mat-fill-indigo  { background: #CECBF6; fill: #CECBF6; stroke: #CECBF6; }
-  html[data-theme="auto"] .mat-fill-green1  { background: #9FE1CB; fill: #9FE1CB; }
-  html[data-theme="auto"] .mat-fill-green2  { background: #C0DD97; fill: #C0DD97; }
+.mat-fill-amber {
+  background: #ba7517;
+  fill: #ba7517;
 }
-  
+.mat-fill-teal2 {
+  background: #1d9e75;
+  fill: #1d9e75;
+}
+.mat-fill-indigo {
+  background: #534ab7;
+  fill: #534ab7;
+  stroke: #534ab7;
+}
+.mat-fill-green1 {
+  background: #4b9913;
+  fill: #4b9913;
+}
+.mat-fill-green2 {
+  background: #3b6d11;
+  fill: #3b6d11;
+}
+html[data-theme='dark'] .mat-fill-amber {
+  background: #ef9f27;
+  fill: #ef9f27;
+}
+html[data-theme='dark'] .mat-fill-teal2 {
+  background: #5dcaa5;
+  fill: #5dcaa5;
+}
+html[data-theme='dark'] .mat-fill-indigo {
+  background: #cecbf6;
+  fill: #cecbf6;
+  stroke: #cecbf6;
+}
+html[data-theme='dark'] .mat-fill-green1 {
+  background: #9fe1cb;
+  fill: #9fe1cb;
+}
+html[data-theme='dark'] .mat-fill-green2 {
+  background: #c0dd97;
+  fill: #c0dd97;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .mat-fill-amber {
+    background: #ef9f27;
+    fill: #ef9f27;
+  }
+  html[data-theme='auto'] .mat-fill-teal2 {
+    background: #5dcaa5;
+    fill: #5dcaa5;
+  }
+  html[data-theme='auto'] .mat-fill-indigo {
+    background: #cecbf6;
+    fill: #cecbf6;
+    stroke: #cecbf6;
+  }
+  html[data-theme='auto'] .mat-fill-green1 {
+    background: #9fe1cb;
+    fill: #9fe1cb;
+  }
+  html[data-theme='auto'] .mat-fill-green2 {
+    background: #c0dd97;
+    fill: #c0dd97;
+  }
+}

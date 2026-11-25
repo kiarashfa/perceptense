@@ -18,14 +18,24 @@ const B = new Map(JSON.parse(fs.readFileSync(bFile, 'utf8')).map((r) => [r.slug,
 
 const DETERMINISM = () => {
   let seed = 0x2f6e2b1;
-  Math.random = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return ((seed >>> 0) % 1e6) / 1e6; };
+  Math.random = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return ((seed >>> 0) % 1e6) / 1e6;
+  };
   const FIXED = new Date('2026-01-01T12:00:00Z').getTime();
   const R = Date;
   Date = class extends R {
-    constructor(...a) { return a.length ? new R(...a) : new R(FIXED); }
-    static now() { return FIXED; }
+    constructor(...a) {
+      return a.length ? new R(...a) : new R(FIXED);
+    }
+    static now() {
+      return FIXED;
+    }
   };
-  Date.UTC = R.UTC; Date.parse = R.parse;
+  Date.UTC = R.UTC;
+  Date.parse = R.parse;
 };
 
 const SNAPSHOT = () => {
@@ -40,14 +50,23 @@ const SNAPSHOT = () => {
   const walk = (el, path) => {
     const b = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
-    const cls = (el.className && el.className.baseVal !== undefined
-      ? el.className.baseVal : el.className || '').toString();
+    const cls = (
+      el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className || ''
+    ).toString();
     out.push({
-      path, tag: el.tagName.toLowerCase(), cls: cls.trim().slice(0, 40),
-      w: Math.round(b.width), h: Math.round(b.height),
+      path,
+      tag: el.tagName.toLowerCase(),
+      cls: cls.trim().slice(0, 40),
+      w: Math.round(b.width),
+      h: Math.round(b.height),
       y: Math.round(b.top + window.scrollY - top),
-      fs: cs.fontSize, color: cs.color, bg: cs.backgroundColor,
-      pad: cs.padding, mar: cs.margin, radius: cs.borderRadius, disp: cs.display,
+      fs: cs.fontSize,
+      color: cs.color,
+      bg: cs.backgroundColor,
+      pad: cs.padding,
+      mar: cs.margin,
+      radius: cs.borderRadius,
+      disp: cs.display,
     });
     kids(el).forEach((c, i) => walk(c, path + '/' + i));
   };
@@ -56,7 +75,10 @@ const SNAPSHOT = () => {
 };
 
 const browser = await chromium.launch({ channel: 'chrome' });
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+const ctx = await browser.newContext({
+  viewport: { width: 1280, height: 900 },
+  colorScheme: 'light',
+});
 await ctx.addInitScript(DETERMINISM);
 
 const snap = async (url) => {
@@ -74,19 +96,36 @@ const report = [];
 
 for (const { slug, url } of A) {
   const bUrl = B.get(slug);
-  if (!bUrl) { report.push({ slug, note: 'missing in second set' }); continue; }
+  if (!bUrl) {
+    report.push({ slug, note: 'missing in second set' });
+    continue;
+  }
   const [a, b] = [await snap(url), await snap(bUrl)];
-  if (!a || !b) { report.push({ slug, note: 'no .page-wrap' }); continue; }
+  if (!a || !b) {
+    report.push({ slug, note: 'no .page-wrap' });
+    continue;
+  }
 
   const mb = new Map(b.map((e) => [e.path, e]));
   const issues = [];
   for (const ea of a) {
     const eb = mb.get(ea.path);
-    if (!eb) { issues.push({ ...ea, why: 'missing' }); continue; }
-    const dw = eb.w - ea.w, dh = eb.h - ea.h;
+    if (!eb) {
+      issues.push({ ...ea, why: 'missing' });
+      continue;
+    }
+    const dw = eb.w - ea.w,
+      dh = eb.h - ea.h;
     const styleDiff = VISUAL.filter((k) => ea[k] !== eb[k]);
     if (Math.abs(dw) > TOL || Math.abs(dh) > TOL || styleDiff.length) {
-      issues.push({ ...ea, dw, dh, why: styleDiff.length ? styleDiff.map((k) => `${k}: ${ea[k]} -> ${eb[k]}`).join('; ') : 'size' });
+      issues.push({
+        ...ea,
+        dw,
+        dh,
+        why: styleDiff.length
+          ? styleDiff.map((k) => `${k}: ${ea[k]} -> ${eb[k]}`).join('; ')
+          : 'size',
+      });
     }
   }
   // report only the outermost element of each divergent subtree
@@ -111,7 +150,9 @@ if (report.length) {
 for (const r of report.slice(0, 60)) {
   console.log(`  ${r.slug}${r.note ? '  [' + r.note + ']' : ''}`);
   for (const x of (r.roots || []).slice(0, 200)) {
-    console.log(`      y=${String(x.y).padStart(5)} ${x.tag}.${x.cls}  dw=${x.dw ?? '?'} dh=${x.dh ?? '?'}  ${x.why}`);
+    console.log(
+      `      y=${String(x.y).padStart(5)} ${x.tag}.${x.cls}  dw=${x.dw ?? '?'} dh=${x.dh ?? '?'}  ${x.why}`,
+    );
   }
 }
 process.exit(report.length ? 1 : 0);

@@ -17,14 +17,19 @@ const { module: current, category, limit = 6 } = Astro.props;
  */
 const sameTopic = modules.filter((m) => m.category === category.id && m.id !== current.id);
 const index = modules.findIndex((m) => m.id === current.id);
-const neighbours = [modules[index - 1], modules[index + 1], modules[index - 2], modules[index + 2]]
-  .filter((m): m is (typeof modules)[number] => Boolean(m) && m.id !== current.id);
+const neighbours = [
+  modules[index - 1],
+  modules[index + 1],
+  modules[index - 2],
+  modules[index + 2],
+].filter((m): m is (typeof modules)[number] => Boolean(m) && m.id !== current.id);
 
 const seen = new Set<number>();
 const related = [...sameTopic, ...neighbours]
   .filter((m) => !seen.has(m.id) && seen.add(m.id))
   .slice(0, limit);
 ---
+
 {related.length > 0 && (
   <aside class="related" aria-labelledby="related-heading">
     <h2 id="related-heading" class="related-heading">

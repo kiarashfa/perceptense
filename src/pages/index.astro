@@ -17,7 +17,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Spotlight order. Each module's animation is src/assets/featured/<slug>.svg. */
 const SPOTLIGHT = [12, 26, 8, 49, 7, 33, 3, 48, 25];
-const art = import.meta.glob<string>('../assets/featured/*.svg', { query: '?raw', import: 'default', eager: true });
+const art = import.meta.glob<string>('../assets/featured/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 const spotlight = SPOTLIGHT.map((id) => {
   const m = modules.find((x) => x.id === id)!;
   return { ...m, svg: art[`../assets/featured/${m.slug}.svg`] };
@@ -60,6 +64,7 @@ const structuredData = [
   },
 ];
 ---
+
 <BaseLayout
   title={`${site.brand} — ${site.tagline}`}
   description={site.description}
@@ -76,12 +81,20 @@ const structuredData = [
       </div>
 
       <div class="rx-wrap spot" data-rx="spot">
-        <div class="rx rx-spot" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured modules">
+        <div
+          class="rx rx-spot"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured modules"
+        >
           {spotlight.map((m) => (
             <a class="plate rx-item" href={path('modules', m.slug)}>
               <div class="plate-art" set:html={m.svg} />
               <div class="plate-cap">
-                <span class="plate-no">N&ordm; {pad(m.id)} &middot; {label[m.category]}</span>
+                <span class="plate-no">
+                  N&ordm; {pad(m.id)} &middot; {label[m.category]}
+                </span>
                 <span class="plate-name">{m.name}</span>
                 <span class="plate-blurb">{m.blurb}</span>
               </div>
@@ -89,9 +102,15 @@ const structuredData = [
           ))}
         </div>
         <div class="rx-ctrl center">
-          <button type="button" data-step="-1" aria-label="Previous featured module">&larr;</button>
-          <span class="rx-count"><b>01</b> / {pad(spotlight.length)}</span>
-          <button type="button" data-step="1" aria-label="Next featured module">&rarr;</button>
+          <button type="button" data-step="-1" aria-label="Previous featured module">
+            &larr;
+          </button>
+          <span class="rx-count">
+            <b>01</b> / {pad(spotlight.length)}
+          </span>
+          <button type="button" data-step="1" aria-label="Next featured module">
+            &rarr;
+          </button>
         </div>
       </div>
     </section>
@@ -99,27 +118,41 @@ const structuredData = [
     <div class="flow">
       <section class="door door-left" aria-labelledby="door-index">
         <div class="door-copy">
-          <span class="big-num" aria-hidden="true">{pad(counts.modules)}</span>
+          <span class="big-num" aria-hidden="true">
+            {pad(counts.modules)}
+          </span>
           <span class="eyebrow">The index</span>
-          <h2 class="door-title" id="door-index">Every module, on one page.</h2>
+          <h2 class="door-title" id="door-index">
+            Every module, on one page.
+          </h2>
           <p class="door-text">
-            Search by keyword, filter by subject, sort by number or name. Every module stands on its own, so
-            start wherever your curiosity is loudest. Inside each one you will find anchor numbers to hold on to,
-            calculators that take your own figures, side by side comparisons, small games, and questions that ask
-            for a guess before they show the answer.
+            Search by keyword, filter by subject, sort by number or name. Every module stands on its
+            own, so start wherever your curiosity is loudest. Inside each one you will find anchor
+            numbers to hold on to, calculators that take your own figures, side by side comparisons,
+            small games, and questions that ask for a guess before they show the answer.
           </p>
-          <a class="door-link" href={path('modules')}>Open the index <span aria-hidden="true">&rarr;</span></a>
+          <a class="door-link" href={path('modules')}>
+            Open the index <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
         <div class="door-art">
           <div class="rx-wrap" data-rx="list">
             <div class="rx rx-list" tabindex="0" aria-label="All modules">
               <div class="rx-lens"></div>
-              {modules.map((m) => <LedgerRow module={m} topic={label[m.category]} class="rx-item" />)}
+              {modules.map((m) => (
+                <LedgerRow module={m} topic={label[m.category]} class="rx-item" />
+              ))}
             </div>
             <div class="rx-ctrl end">
-              <button type="button" data-step="-1" aria-label="Previous module">&uarr;</button>
-              <span class="rx-count"><b>01</b> / {pad(counts.modules)}</span>
-              <button type="button" data-step="1" aria-label="Next module">&darr;</button>
+              <button type="button" data-step="-1" aria-label="Previous module">
+                &uarr;
+              </button>
+              <span class="rx-count">
+                <b>01</b> / {pad(counts.modules)}
+              </span>
+              <button type="button" data-step="1" aria-label="Next module">
+                &darr;
+              </button>
             </div>
           </div>
         </div>
@@ -134,6 +167,7 @@ const structuredData = [
                 <a class="lg-row rx-item" href={path('topics', c.id)}>
                   <span class="lg-num">{roman(k + 1)}</span>
                   <span class="lg-main">
+                    <!-- prettier-ignore -->
                     <span class="lg-name"><i class="dot" data-cat={c.id}></i>{c.label}</span>
                     <span class="lg-blurb">{c.description}</span>
                   </span>
@@ -142,23 +176,36 @@ const structuredData = [
               ))}
             </div>
             <div class="rx-ctrl">
-              <button type="button" data-step="-1" aria-label="Previous subject">&uarr;</button>
-              <span class="rx-count"><b>01</b> / {pad(counts.categories)}</span>
-              <button type="button" data-step="1" aria-label="Next subject">&darr;</button>
+              <button type="button" data-step="-1" aria-label="Previous subject">
+                &uarr;
+              </button>
+              <span class="rx-count">
+                <b>01</b> / {pad(counts.categories)}
+              </span>
+              <button type="button" data-step="1" aria-label="Next subject">
+                &darr;
+              </button>
             </div>
           </div>
         </div>
         <div class="door-copy">
-          <span class="big-num" aria-hidden="true">{pad(counts.categories)}</span>
+          <span class="big-num" aria-hidden="true">
+            {pad(counts.categories)}
+          </span>
           <span class="eyebrow">By subject</span>
-          <h2 class="door-title" id="door-topics">{subjects[0].toUpperCase() + subjects.slice(1)} subjects, each its own chapter.</h2>
+          <h2 class="door-title" id="door-topics">
+            {subjects[0].toUpperCase() + subjects.slice(1)} subjects, each its own chapter.
+          </h2>
           <p class="door-text">
-            From numbers and scale to mind and meaning. Each subject gathers its modules in one place, with a line
-            on what ties them together. Read a whole chapter and the ideas start leaning on each other: money makes
-            more sense beside percentages and probability, sleep beside fitness and health. Or wander across
-            subjects, since every module still works on its own.
+            From numbers and scale to mind and meaning. Each subject gathers its modules in one
+            place, with a line on what ties them together. Read a whole chapter and the ideas start
+            leaning on each other: money makes more sense beside percentages and probability, sleep
+            beside fitness and health. Or wander across subjects, since every module still works on
+            its own.
           </p>
-          <a class="door-link" href={path('topics')}>Browse topics <span aria-hidden="true">&rarr;</span></a>
+          <a class="door-link" href={path('topics')}>
+            Browse topics <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </section>
     </div>
@@ -166,13 +213,19 @@ const structuredData = [
     <section class="coda" aria-labelledby="coda-title">
       <span class="coda-node" aria-hidden="true"></span>
       <span class="eyebrow">About</span>
-      <h2 class="door-title" id="coda-title">Built for the numbers we nod along to.</h2>
+      <h2 class="door-title" id="coda-title">
+        Built for the numbers we nod along to.
+      </h2>
       <p class="door-text">
-        Gigatons of CO<sub>2</sub>, light-years, basis points: the internet is good at facts and bad at feel.
-        {site.brand} is a small antidote, short and playful modules you can poke at instead of long articles you
-        skim. Every one is hand built and free, and the story of why it exists is a short read.
+        Gigatons of CO<sub>2</sub>, light-years, basis points: the internet is good at facts and bad
+        at feel.
+        {site.brand} is a small antidote, short and playful modules you can poke at instead of long
+        articles you skim. Every one is hand built and free, and the story of why it exists is a
+        short read.
       </p>
-      <a class="door-link" href={path('about')}>Read the story <span aria-hidden="true">&rarr;</span></a>
+      <a class="door-link" href={path('about')}>
+        Read the story <span aria-hidden="true">&rarr;</span>
+      </a>
     </section>
   </div>
 </BaseLayout>

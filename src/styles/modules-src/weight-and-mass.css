@@ -1,4 +1,3 @@
-
 /* ── Part C: weight scale ── */
 .scale-wrap {
   background: var(--color-background-primary);
@@ -18,61 +17,217 @@
   padding: 16px 18px;
   margin-bottom: 1.2rem;
 }
-.conv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-.conv-row label { font-size: 12px; color: var(--color-text-secondary); width: 36px; flex-shrink: 0; }
-.conv-input { width: 120px !important; flex-shrink: 0; }
-.conv-unit-btn {
-  font-size: 12px; padding: 3px 10px; border-radius: 99px;
-  border: 0.5px solid var(--color-border-secondary);
-  background: none; color: var(--color-text-secondary); cursor: pointer; transition: background 0.1s;
+.conv-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
-.conv-unit-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
-.conv-results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
-@media (max-width: 480px) { .conv-results { grid-template-columns: 1fr; } }
-.conv-result-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 9px 12px; }
-.conv-result-unit { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 1px; }
-.slider-section { margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); }
-.slider-context { font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; min-height: 18px; }
-.slider-context strong { color: var(--color-text-primary); }
+.conv-row label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  width: 36px;
+  flex-shrink: 0;
+}
+.conv-input {
+  width: 120px !important;
+  flex-shrink: 0;
+}
+.conv-unit-btn {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 0.5px solid var(--color-border-secondary);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.conv-unit-btn.active {
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border-color: var(--color-border-info);
+}
+.conv-results {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+@media (max-width: 480px) {
+  .conv-results {
+    grid-template-columns: 1fr;
+  }
+}
+.conv-result-card {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 9px 12px;
+}
+.conv-result-unit {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin: 0 0 1px;
+}
+.slider-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+}
+.slider-context {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+  min-height: 18px;
+}
+.slider-context strong {
+  color: var(--color-text-primary);
+}
 
 /* ── Part E: game ── */
 .game-wrap {
   background: var(--color-background-primary);
   border: 0.5px solid var(--color-border-tertiary);
   border-radius: var(--border-radius-lg);
-  padding: 18px; margin-bottom: 1.2rem; min-height: 160px;
+  padding: 18px;
+  margin-bottom: 1.2rem;
+  min-height: 160px;
 }
-.game-score-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.game-score { font-size: 12px; color: var(--color-text-secondary); }
-.game-score span { font-weight: 600; color: var(--color-text-primary); }
-.game-question { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 14px; line-height: 1.5; }
-.game-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-@media (max-width: 420px) { .game-choices { grid-template-columns: 1fr; } }
+.game-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.game-score {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.game-score span {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.game-question {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.game-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+@media (max-width: 420px) {
+  .game-choices {
+    grid-template-columns: 1fr;
+  }
+}
 .game-choice {
-  background: var(--color-background-secondary); border: 1.5px solid var(--color-border-tertiary);
-  border-radius: var(--border-radius-md); padding: 12px 14px; cursor: pointer;
-  font-size: 13px; color: var(--color-text-primary); text-align: left;
-  transition: border-color 0.12s, background 0.12s; line-height: 1.4;
+  background: var(--color-background-secondary);
+  border: 1.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  text-align: left;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+  line-height: 1.4;
 }
-.game-choice:hover   { border-color: var(--color-border-secondary); background: var(--color-background-tertiary); }
-.game-choice.correct { background: var(--color-background-success); border-color: var(--color-border-success); color: var(--color-text-success); }
-.game-choice.wrong   { background: var(--color-background-danger);  border-color: var(--color-border-danger);  color: var(--color-text-danger); }
-.game-choice.reveal  { background: var(--color-background-success); border-color: var(--color-border-success); color: var(--color-text-success); opacity: 0.55; }
-.game-choice:disabled { cursor: default; }
-.game-feedback { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; min-height: 20px; margin-bottom: 10px; }
-.game-feedback strong { color: var(--color-text-primary); }
-.game-next-btn { font-size: 13px; padding: 5px 16px; }
-.game-result { text-align: center; padding: 10px 0; }
-.game-result-score { font-size: 36px; font-weight: 600; color: var(--color-text-primary); line-height: 1; margin-bottom: 6px; }
-.game-result-msg { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 16px; }
-.game-restart-btn { font-size: 13px; padding: 6px 18px; }
+.game-choice:hover {
+  border-color: var(--color-border-secondary);
+  background: var(--color-background-tertiary);
+}
+.game-choice.correct {
+  background: var(--color-background-success);
+  border-color: var(--color-border-success);
+  color: var(--color-text-success);
+}
+.game-choice.wrong {
+  background: var(--color-background-danger);
+  border-color: var(--color-border-danger);
+  color: var(--color-text-danger);
+}
+.game-choice.reveal {
+  background: var(--color-background-success);
+  border-color: var(--color-border-success);
+  color: var(--color-text-success);
+  opacity: 0.55;
+}
+.game-choice:disabled {
+  cursor: default;
+}
+.game-feedback {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+.game-feedback strong {
+  color: var(--color-text-primary);
+}
+.game-next-btn {
+  font-size: 13px;
+  padding: 5px 16px;
+}
+.game-result {
+  text-align: center;
+  padding: 10px 0;
+}
+.game-result-score {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.game-result-msg {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+.game-restart-btn {
+  font-size: 13px;
+  padding: 6px 18px;
+}
 
 /* ── Part F: world grid ── */
-.world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1.2rem; }
-@media (max-width: 480px) { .world-grid { grid-template-columns: repeat(2, 1fr); } }
-.world-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 13px 14px; }
-.world-val   { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 3px; }
-.world-note  { font-size: 11px; color: var(--color-text-secondary); margin: 0; line-height: 1.4; }
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+@media (max-width: 480px) {
+  .world-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.world-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 13px 14px;
+}
+.world-val {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: 0 0 3px;
+}
+.world-note {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
 .planet-input-row {
   display: flex;
   align-items: center;
@@ -80,7 +235,10 @@
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-.planet-input-row label { font-size: 12px; color: var(--color-text-secondary); }
+.planet-input-row label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
 
 .section-intro {
   font-size: 13px;
@@ -113,16 +271,36 @@
   min-width: auto;
   padding: 3px 10px;
 }
-.planet-color-mercury { background: #9E9E9E; }
-.planet-color-venus { background: #D4A843; }
-.planet-color-earth { background: var(--accent); }
-.planet-color-moon { background: #D3D3D3; }
-.planet-color-mars { background: #C1440E; }
-.planet-color-jupiter { background: #C88B3A; }
-.planet-color-saturn { background: #B5A26A; }
-.planet-color-uranus { background: #7DE8E8; }
-.planet-color-neptune { background: #5B6FE4; }
-.planet-color-pluto { background: #6B6B6B; }
+.planet-color-mercury {
+  background: #9e9e9e;
+}
+.planet-color-venus {
+  background: #d4a843;
+}
+.planet-color-earth {
+  background: var(--accent);
+}
+.planet-color-moon {
+  background: #d3d3d3;
+}
+.planet-color-mars {
+  background: #c1440e;
+}
+.planet-color-jupiter {
+  background: #c88b3a;
+}
+.planet-color-saturn {
+  background: #b5a26a;
+}
+.planet-color-uranus {
+  background: #7de8e8;
+}
+.planet-color-neptune {
+  background: #5b6fe4;
+}
+.planet-color-pluto {
+  background: #6b6b6b;
+}
 
 /* ── Part H: density sense chart ── */
 .density-sense-grid {
@@ -185,12 +363,20 @@
   margin: 10px 0 0;
 }
 @media (max-width: 680px) {
-  .density-sense-grid { grid-template-columns: 1fr; }
+  .density-sense-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 480px) {
-  .scale-wrap { padding-left: 20px; padding-right: 20px; }
-  .density-row { grid-template-columns: 68px minmax(80px, 1fr) 62px; }
+  .scale-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .density-row {
+    grid-template-columns: 68px minmax(80px, 1fr) 62px;
+  }
   .density-label,
-  .density-value { font-size: 10px; }
+  .density-value {
+    font-size: 10px;
+  }
 }
-  

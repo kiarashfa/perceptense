@@ -1,176 +1,266 @@
-.gbadge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; flex-shrink: 0; }
-.gsub { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-@media (max-width: 600px) { .gsub { grid-template-columns: 1fr; } }
+.gbadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.gsub {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 600px) {
+  .gsub {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* Democracy index table */
-.dem-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.dem-table th { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-tertiary); padding: 6px 8px; text-align: left; border-bottom: 0.5px solid var(--color-border-tertiary); }
-.dem-table td { padding: 7px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
-.dem-table tr:last-child td { border-bottom: none; }
-.dem-score-bar { height: 8px; border-radius: 3px; display: inline-block; vertical-align: middle; }
+.dem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.dem-table th {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+}
+.dem-table td {
+  padding: 7px 8px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-primary);
+  vertical-align: middle;
+}
+.dem-table tr:last-child td {
+  border-bottom: none;
+}
+.dem-score-bar {
+  height: 8px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+}
 
 /* Timeline */
-.timeline-row { display: flex; gap: 0; align-items: stretch; margin-bottom: 4px; }
-.tl-year { font-size: 11px; color: var(--color-text-tertiary); width: 58px; flex-shrink: 0; padding-top: 4px; text-align: right; padding-right: 10px; font-variant-numeric: tabular-nums; }
-.tl-dot-col { width: 20px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
-.tl-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-.tl-line { flex: 1; width: 1px; background: var(--color-border-tertiary); }
-.tl-body { flex: 1; padding: 0 0 12px 8px; }
-.tl-detail { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; margin-top: 2px; }
+.timeline-row {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  margin-bottom: 4px;
+}
+.tl-year {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  width: 58px;
+  flex-shrink: 0;
+  padding-top: 4px;
+  text-align: right;
+  padding-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.tl-dot-col {
+  width: 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+.tl-line {
+  flex: 1;
+  width: 1px;
+  background: var(--color-border-tertiary);
+}
+.tl-body {
+  flex: 1;
+  padding: 0 0 12px 8px;
+}
+.tl-detail {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-top: 2px;
+}
 
 /* Compass SVG container */
-.compass-wrap { display: flex; justify-content: center; margin: 10px 0; }
+.compass-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
 
 /* Responsive 2-col grid helper */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
 
 .left-panel {
-  background:#E6F1FB;
-  border-radius:var(--border-radius-md);
-  padding:12px 14px;
-  border:0.5px solid #85B7EB;
+  background: #e6f1fb;
+  border-radius: var(--border-radius-md);
+  padding: 12px 14px;
+  border: 0.5px solid #85b7eb;
 }
 
 .politics-label {
-  font-size:12px;
-  font-weight:500;
-  color:#0C447C;
-  margin-bottom:6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0c447c;
+  margin-bottom: 6px;
 }
 
 .politics-text {
-  font-size:12px;
-  color:#0C447C;
-  line-height:1.7;
+  font-size: 12px;
+  color: #0c447c;
+  line-height: 1.7;
 }
 
 .right-panel {
-  background:#FCEBEB;
-  border-radius:var(--border-radius-md);
-  padding:12px 14px;
-  border:0.5px solid #F09595;
+  background: #fcebeb;
+  border-radius: var(--border-radius-md);
+  padding: 12px 14px;
+  border: 0.5px solid #f09595;
 }
 
 .right-title {
-  font-size:12px;
-  font-weight:500;
-  color:#791F1F;
-  margin-bottom:6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #791f1f;
+  margin-bottom: 6px;
 }
 
 .right-list {
-  font-size:12px;
-  color:#791F1F;
-  line-height:1.7;
+  font-size: 12px;
+  color: #791f1f;
+  line-height: 1.7;
 }
 
 .politics-media {
-  width:100%;
-  max-width:320px;
-  height:auto;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
 }
 
 .auth-left-panel {
-  background:#FCEBEB;
-  border-radius:var(--border-radius-md);
-  padding:10px 12px;
-  border:0.5px solid #F09595;
+  background: #fcebeb;
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  border: 0.5px solid #f09595;
 }
 
 .auth-left-title {
-  font-size:12px;
-  font-weight:500;
-  color:#791F1F;
-  margin-bottom:4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #791f1f;
+  margin-bottom: 4px;
 }
 
 .auth-left-desc {
-  font-size:12px;
-  color:#791F1F;
-  line-height:1.5;
+  font-size: 12px;
+  color: #791f1f;
+  line-height: 1.5;
 }
 
 .auth-right-panel {
-  background:#E6F1FB;
-  border-radius:var(--border-radius-md);
-  padding:10px 12px;
-  border:0.5px solid #85B7EB;
+  background: #e6f1fb;
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  border: 0.5px solid #85b7eb;
 }
 
 .auth-right-title {
-  font-size:12px;
-  font-weight:500;
-  color:#0C447C;
-  margin-bottom:4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0c447c;
+  margin-bottom: 4px;
 }
 
 .auth-right-desc {
-  font-size:12px;
-  color:#0C447C;
-  line-height:1.5;
+  font-size: 12px;
+  color: #0c447c;
+  line-height: 1.5;
 }
 
 .lib-left-panel {
-  background:#FAEEDA;
-  border-radius:var(--border-radius-md);
-  padding:10px 12px;
-  border:0.5px solid #EF9F27;
+  background: #faeeda;
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  border: 0.5px solid #ef9f27;
 }
 
 .lib-left-title {
-  font-size:12px;
-  font-weight:500;
-  color:#633806;
-  margin-bottom:4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #633806;
+  margin-bottom: 4px;
 }
 
 .lib-left-desc {
-  font-size:12px;
-  color:#633806;
-  line-height:1.5;
+  font-size: 12px;
+  color: #633806;
+  line-height: 1.5;
 }
 
 .lib-right-panel {
-  background:#EAF3DE;
-  border-radius:var(--border-radius-md);
-  padding:10px 12px;
-  border:0.5px solid #97C459;
+  background: #eaf3de;
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  border: 0.5px solid #97c459;
 }
 
 .lib-right-title {
-  font-size:12px;
-  font-weight:500;
-  color:#27500A;
-  margin-bottom:4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #27500a;
+  margin-bottom: 4px;
 }
 
 .lib-right-desc {
-  font-size:12px;
-  color:#27500A;
-  line-height:1.5;
+  font-size: 12px;
+  color: #27500a;
+  line-height: 1.5;
 }
 
 .politics-row {
-  display:flex;
-  gap:0;
-  margin-bottom:1rem;
-  border-radius:var(--border-radius-lg);
-  overflow:hidden;
-  border:0.5px solid var(--color-border-tertiary);
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  border: 0.5px solid var(--color-border-tertiary);
 }
 
 .politics-card {
-  flex:1;
-  padding:10px 8px;
-  background:#A32D2D;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #a32d2d;
+  text-align: center;
 }
 
 .spectrum-name-blush {
-  font-size:11px;
-  font-weight:500;
-  color:#FCEBEB;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fcebeb;
 }
 
 .spectrum-examples {
@@ -180,20 +270,20 @@
   color: var(--tint-color);
 }
 .spectrum-examples-pink {
-  --tint-color: #F7C1C1;
+  --tint-color: #f7c1c1;
 }
 
 .spectrum-hard-left {
-  flex:1;
-  padding:10px 8px;
-  background:#D85A30;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #d85a30;
+  text-align: center;
 }
 
 .spectrum-name {
-  font-size:11px;
-  font-weight:500;
-  color:#fff;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
 }
 /* hard-left/centre-left/centre/centre-right backgrounds are too light for
    white title text (3.6-3.9:1) — these bars are fixed regardless of
@@ -207,17 +297,17 @@
 }
 
 .spectrum-examples-peach {
-  --tint-color: #FAECE7;
+  --tint-color: #faece7;
 }
 .spectrum-examples-dark {
   --tint-color: #1a1a18;
 }
 
 .spectrum-centre-left {
-  flex:1;
-  padding:10px 8px;
-  background:#378ADD;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #378add;
+  text-align: center;
 }
 
 .spectrum-examples-blue {
@@ -225,10 +315,10 @@
 }
 
 .spectrum-centre {
-  flex:1;
-  padding:10px 8px;
-  background:#888780;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #888780;
+  text-align: center;
 }
 
 .spectrum-examples-stone {
@@ -236,10 +326,10 @@
 }
 
 .spectrum-centre-right {
-  flex:1;
-  padding:10px 8px;
-  background:#BA7517;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #ba7517;
+  text-align: center;
 }
 
 .spectrum-examples-sand {
@@ -247,36 +337,36 @@
 }
 
 .spectrum-hard-right {
-  flex:1;
-  padding:10px 8px;
-  background:#993C1D;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #993c1d;
+  text-align: center;
 }
 
 .spectrum-far-right {
-  flex:1;
-  padding:10px 8px;
-  background:#501313;
-  text-align:center;
+  flex: 1;
+  padding: 10px 8px;
+  background: #501313;
+  text-align: center;
 }
 
 .ideology-display {
-  background:var(--color-background-primary);
-  border:0.5px solid var(--color-border-tertiary);
-  border-radius:var(--border-radius-lg);
-  padding:13px 15px;
-  margin-bottom:1rem;
-  font-size:13px;
-  line-height:1.8;
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 13px 15px;
+  margin-bottom: 1rem;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .scale-column {
-  min-width:80px;
+  min-width: 80px;
 }
 
 .p-teal-style {
-  font-size:10px;
-  padding:1px 7px;
+  font-size: 10px;
+  padding: 1px 7px;
 }
 
 .dem-score-bar-data {
@@ -285,100 +375,112 @@
 }
 
 .pa-votes {
-  flex:1;
-  min-width:100px;
+  flex: 1;
+  min-width: 100px;
 }
 
 .pa-out {
-  font-size:13px;
-  font-weight:500;
-  min-width:40px;
-  text-align:right;
-  color:#185FA5;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: right;
+  color: #185fa5;
 }
-html[data-theme="dark"] .pa-out { color:#85B7EB; }
+html[data-theme='dark'] .pa-out {
+  color: #85b7eb;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .pa-out { color:#85B7EB; }
+  html[data-theme='auto'] .pa-out {
+    color: #85b7eb;
+  }
 }
 
 .pb-out {
-  font-size:13px;
-  font-weight:500;
-  min-width:40px;
-  text-align:right;
-  color:#A32D2D;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: right;
+  color: #a32d2d;
 }
-html[data-theme="dark"] .pb-out { color:#F09595; }
+html[data-theme='dark'] .pb-out {
+  color: #f09595;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .pb-out { color:#F09595; }
+  html[data-theme='auto'] .pb-out {
+    color: #f09595;
+  }
 }
 
 .vote-remainder-row {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 
 .pc-fixed {
-  font-size:12px;
-  color:var(--color-text-tertiary);
-  flex:1;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  flex: 1;
 }
 
 .pc-out {
-  font-size:13px;
-  font-weight:500;
-  min-width:40px;
-  text-align:right;
-  color:#27500A;
+  font-size: 13px;
+  font-weight: 500;
+  min-width: 40px;
+  text-align: right;
+  color: #27500a;
 }
-html[data-theme="dark"] .pc-out { color:#9FE1CB; }
+html[data-theme='dark'] .pc-out {
+  color: #9fe1cb;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .pc-out { color:#9FE1CB; }
+  html[data-theme='auto'] .pc-out {
+    color: #9fe1cb;
+  }
 }
 
 .election-results {
-  font-size:13px;
-  color:var(--color-text-primary);
-  line-height:1.8;
+  font-size: 13px;
+  color: var(--color-text-primary);
+  line-height: 1.8;
 }
 
 .framing-display {
-  font-size:12px;
-  line-height:1.7;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .power-diagram {
-  font-size:12px;
-  color:var(--color-text-primary);
-  line-height:1.7;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  line-height: 1.7;
 }
 
 .playbook-heading {
-  font-size:11px;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:0.06em;
-  color:var(--color-text-tertiary);
-  margin-bottom:8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
 }
 
 .tl-dot-style {
-  background:#BA7517;
+  background: #ba7517;
 }
 
 .tl-dot-rust {
-  background:#993C1D;
+  background: #993c1d;
 }
 
 .tl-dot-crimson {
-  background:#791F1F;
+  background: #791f1f;
 }
 
 .tl-dot-maroon {
-  background:#501313;
+  background: #501313;
 }
 
 /* Timeline dots sit directly on the page background (no wrapping badge),
@@ -386,121 +488,145 @@ html[data-theme="dark"] .pc-out { color:#9FE1CB; }
    themes (left alone). u-bg-hex-27500a is a shared components.css class
    used elsewhere as a fixed-badge colour, so it gets a compound override
    scoped to .tl-dot instead of a direct dark rule. */
-html[data-theme="dark"] .tl-dot-rust    { background:#F0997B; }
-html[data-theme="dark"] .tl-dot-crimson { background:#F09595; }
-html[data-theme="dark"] .tl-dot-maroon  { background:#ED5411; }
-html[data-theme="dark"] .tl-dot.u-bg-hex-27500a { background:#9FE1CB; }
+html[data-theme='dark'] .tl-dot-rust {
+  background: #f0997b;
+}
+html[data-theme='dark'] .tl-dot-crimson {
+  background: #f09595;
+}
+html[data-theme='dark'] .tl-dot-maroon {
+  background: #ed5411;
+}
+html[data-theme='dark'] .tl-dot.u-bg-hex-27500a {
+  background: #9fe1cb;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .tl-dot-rust    { background:#F0997B; }
-  html[data-theme="auto"] .tl-dot-crimson { background:#F09595; }
-  html[data-theme="auto"] .tl-dot-maroon  { background:#ED5411; }
-  html[data-theme="auto"] .tl-dot.u-bg-hex-27500a { background:#9FE1CB; }
+  html[data-theme='auto'] .tl-dot-rust {
+    background: #f0997b;
+  }
+  html[data-theme='auto'] .tl-dot-crimson {
+    background: #f09595;
+  }
+  html[data-theme='auto'] .tl-dot-maroon {
+    background: #ed5411;
+  }
+  html[data-theme='auto'] .tl-dot.u-bg-hex-27500a {
+    background: #9fe1cb;
+  }
 }
 
 .power-types-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
-  gap:10px;
-  margin-bottom:12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .hard-power-panel {
-  background:#FCEBEB;
-  border-radius:var(--border-radius-md);
-  padding:12px 13px;
-  border:0.5px solid #F09595;
+  background: #fcebeb;
+  border-radius: var(--border-radius-md);
+  padding: 12px 13px;
+  border: 0.5px solid #f09595;
 }
 
 .hard-power-title {
-  font-size:12px;
-  font-weight:600;
-  color:#791F1F;
-  margin-bottom:5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #791f1f;
+  margin-bottom: 5px;
 }
 
 .hard-power-desc {
-  font-size:12px;
-  color:#791F1F;
-  line-height:1.6;
+  font-size: 12px;
+  color: #791f1f;
+  line-height: 1.6;
 }
 
 .soft-power-panel {
-  background:#FAEEDA;
-  border-radius:var(--border-radius-md);
-  padding:12px 13px;
-  border:0.5px solid #EF9F27;
+  background: #faeeda;
+  border-radius: var(--border-radius-md);
+  padding: 12px 13px;
+  border: 0.5px solid #ef9f27;
 }
 
 .soft-power-title {
-  font-size:12px;
-  font-weight:600;
-  color:#633806;
-  margin-bottom:5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #633806;
+  margin-bottom: 5px;
 }
 
 .soft-power-desc {
-  font-size:12px;
-  color:#633806;
-  line-height:1.6;
+  font-size: 12px;
+  color: #633806;
+  line-height: 1.6;
 }
 
 .smart-power-panel {
-  background:#EAF3DE;
-  border-radius:var(--border-radius-md);
-  padding:12px 13px;
-  border:0.5px solid #97C459;
+  background: #eaf3de;
+  border-radius: var(--border-radius-md);
+  padding: 12px 13px;
+  border: 0.5px solid #97c459;
 }
 
 .smart-power-title {
-  font-size:12px;
-  font-weight:600;
-  color:#27500A;
-  margin-bottom:5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #27500a;
+  margin-bottom: 5px;
 }
 
 .smart-power-desc {
-  font-size:12px;
-  color:#27500A;
-  line-height:1.6;
+  font-size: 12px;
+  color: #27500a;
+  line-height: 1.6;
 }
 
 .chart-heading {
-  font-size:11px;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:0.05em;
-  color:var(--color-text-tertiary);
-  margin-bottom:8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
 }
 
 .power-comparison-chart {
-  width:100%;
-  height:auto;
+  width: 100%;
+  height: auto;
 }
 
 .moments-intro {
-  font-size:12px;
-  color:var(--color-text-secondary);
-  margin-bottom:14px;
-  line-height:1.6;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.6;
 }
 
 .tl-dot-blue {
-  background:#378ADD;
+  background: #378add;
 }
 
 .tl-dot-green {
-  background:#085041;
+  background: #085041;
 }
 
 .tl-dot-brown {
-  background:#633806;
+  background: #633806;
 }
-html[data-theme="dark"] .tl-dot-green { background:#5DCAA5; }
-html[data-theme="dark"] .tl-dot-brown { background:#EF9F27; }
+html[data-theme='dark'] .tl-dot-green {
+  background: #5dcaa5;
+}
+html[data-theme='dark'] .tl-dot-brown {
+  background: #ef9f27;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .tl-dot-green { background:#5DCAA5; }
-  html[data-theme="auto"] .tl-dot-brown { background:#EF9F27; }
+  html[data-theme='auto'] .tl-dot-green {
+    background: #5dcaa5;
+  }
+  html[data-theme='auto'] .tl-dot-brown {
+    background: #ef9f27;
+  }
 }
 
 /* Semantic colours used as decorative bar fills (3:1) and as real text
@@ -510,42 +636,106 @@ html[data-theme="dark"] .tl-dot-brown { background:#EF9F27; }
    4.5:1 on white, so one class per colour covers both roles. Declared
    last in the file per the module-12+ lesson (same-specificity ties go to
    whichever rule is later in source order). */
-.pol-c-teal  { color: #085041; fill: #085041; }
-.pol-c-blue  { color: #185FA5; fill: #185FA5; }
-.pol-c-red   { color: #791F1F; fill: #791F1F; }
-.pol-c-green { color: #27500A; fill: #27500A; }
-.pol-c-red2  { color: #A32D2D; fill: #A32D2D; }
-html[data-theme="dark"] .pol-c-teal  { color: #5DCAA5; fill: #5DCAA5; }
-html[data-theme="dark"] .pol-c-blue  { color: #85B7EB; fill: #85B7EB; }
-html[data-theme="dark"] .pol-c-red   { color: #F09595; fill: #F09595; }
-html[data-theme="dark"] .pol-c-green { color: #9FE1CB; fill: #9FE1CB; }
-html[data-theme="dark"] .pol-c-red2  { color: #F09595; fill: #F09595; }
+.pol-c-teal {
+  color: #085041;
+  fill: #085041;
+}
+.pol-c-blue {
+  color: #185fa5;
+  fill: #185fa5;
+}
+.pol-c-red {
+  color: #791f1f;
+  fill: #791f1f;
+}
+.pol-c-green {
+  color: #27500a;
+  fill: #27500a;
+}
+.pol-c-red2 {
+  color: #a32d2d;
+  fill: #a32d2d;
+}
+html[data-theme='dark'] .pol-c-teal {
+  color: #5dcaa5;
+  fill: #5dcaa5;
+}
+html[data-theme='dark'] .pol-c-blue {
+  color: #85b7eb;
+  fill: #85b7eb;
+}
+html[data-theme='dark'] .pol-c-red {
+  color: #f09595;
+  fill: #f09595;
+}
+html[data-theme='dark'] .pol-c-green {
+  color: #9fe1cb;
+  fill: #9fe1cb;
+}
+html[data-theme='dark'] .pol-c-red2 {
+  color: #f09595;
+  fill: #f09595;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .pol-c-teal  { color: #5DCAA5; fill: #5DCAA5; }
-  html[data-theme="auto"] .pol-c-blue  { color: #85B7EB; fill: #85B7EB; }
-  html[data-theme="auto"] .pol-c-red   { color: #F09595; fill: #F09595; }
-  html[data-theme="auto"] .pol-c-green { color: #9FE1CB; fill: #9FE1CB; }
-  html[data-theme="auto"] .pol-c-red2  { color: #F09595; fill: #F09595; }
+  html[data-theme='auto'] .pol-c-teal {
+    color: #5dcaa5;
+    fill: #5dcaa5;
+  }
+  html[data-theme='auto'] .pol-c-blue {
+    color: #85b7eb;
+    fill: #85b7eb;
+  }
+  html[data-theme='auto'] .pol-c-red {
+    color: #f09595;
+    fill: #f09595;
+  }
+  html[data-theme='auto'] .pol-c-green {
+    color: #9fe1cb;
+    fill: #9fe1cb;
+  }
+  html[data-theme='auto'] .pol-c-red2 {
+    color: #f09595;
+    fill: #f09595;
+  }
 }
 
 /* dem-score-bar is a decorative fill only (no text on top), so it only
    needs the background swapped, and only needs 3:1 — a compound
    selector, not the shared .pol-c-* text classes above, so a background
    never accidentally paints behind text. */
-.dem-score-bar.pol-c-teal { background: #085041; }
-.dem-score-bar.pol-c-blue { background: #185FA5; }
-.dem-score-bar.pol-c-red  { background: #791F1F; }
-html[data-theme="dark"] .dem-score-bar.pol-c-teal { background: #5DCAA5; }
-html[data-theme="dark"] .dem-score-bar.pol-c-blue { background: #85B7EB; }
-html[data-theme="dark"] .dem-score-bar.pol-c-red  { background: #F09595; }
+.dem-score-bar.pol-c-teal {
+  background: #085041;
+}
+.dem-score-bar.pol-c-blue {
+  background: #185fa5;
+}
+.dem-score-bar.pol-c-red {
+  background: #791f1f;
+}
+html[data-theme='dark'] .dem-score-bar.pol-c-teal {
+  background: #5dcaa5;
+}
+html[data-theme='dark'] .dem-score-bar.pol-c-blue {
+  background: #85b7eb;
+}
+html[data-theme='dark'] .dem-score-bar.pol-c-red {
+  background: #f09595;
+}
 @media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .dem-score-bar.pol-c-teal { background: #5DCAA5; }
-  html[data-theme="auto"] .dem-score-bar.pol-c-blue { background: #85B7EB; }
-  html[data-theme="auto"] .dem-score-bar.pol-c-red  { background: #F09595; }
+  html[data-theme='auto'] .dem-score-bar.pol-c-teal {
+    background: #5dcaa5;
+  }
+  html[data-theme='auto'] .dem-score-bar.pol-c-blue {
+    background: #85b7eb;
+  }
+  html[data-theme='auto'] .dem-score-bar.pol-c-red {
+    background: #f09595;
+  }
 }
 
 /* The election-simulator bars keep a fixed literal fill regardless of
    theme (signature per-party colour), but white text on them fails
    4.5:1 for all three parties — same reasoning as modules 9-16. */
-.pol-bv-dark { color: #1a1a18; }
-  
+.pol-bv-dark {
+  color: #1a1a18;
+}

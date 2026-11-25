@@ -50,20 +50,25 @@ function transform(selText, ns) {
       const first = (compounds(sel)[0] || []).filter((n) => n.type !== 'comment');
       if (!first.length) return;
 
-      const isRoot = first.length === 1 && first[0].type === 'pseudo'
-        && first[0].value.toLowerCase() === ':root';
+      const isRoot =
+        first.length === 1 &&
+        first[0].type === 'pseudo' &&
+        first[0].value.toLowerCase() === ':root';
       const isDocTag = first[0].type === 'tag' && DOC_TAGS.has(first[0].value.toLowerCase());
       const isSelf = first.some((n) => n.type === 'class' && SELF_CLASSES.has(n.value));
 
       // :where() adds no specificity, so namespacing never changes which rule
       // wins. A bare class prefix would outrank shared.css and silently flip
       // the cascade.
-      const nsNode = () => selectorParser.pseudo({
-        value: ':where',
-        nodes: [selectorParser.selector({
-          nodes: [selectorParser.className({ value: ns })],
-        })],
-      });
+      const nsNode = () =>
+        selectorParser.pseudo({
+          value: ':where',
+          nodes: [
+            selectorParser.selector({
+              nodes: [selectorParser.className({ value: ns })],
+            }),
+          ],
+        });
 
       if (isRoot) {
         // Left alone. Each page loads only its own module stylesheet, so these
@@ -96,8 +101,10 @@ const plugin = (ns) => ({
   postcssPlugin: 'namespace',
   Once(root) {
     root.walkRules((rule) => {
-      const at = rule.parent?.type === 'atrule'
-        ? rule.parent.name.toLowerCase().replace(/^-[a-z]+-/, '') : null;
+      const at =
+        rule.parent?.type === 'atrule'
+          ? rule.parent.name.toLowerCase().replace(/^-[a-z]+-/, '')
+          : null;
       if (at && RAW_AT.has(at)) return;
       rule.selector = rule.selectors.map((s) => transform(s, ns)).join(',\n');
     });
@@ -113,15 +120,22 @@ const sharedHash = crypto.createHash('sha256').update(shared).digest('hex').slic
 // --- 2. namespace the module stylesheets ---
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const files = fs.existsSync(IN_DIR)
-  ? fs.readdirSync(IN_DIR).filter((f) => f.endsWith('.css')).sort() : [];
+  ? fs
+      .readdirSync(IN_DIR)
+      .filter((f) => f.endsWith('.css'))
+      .sort()
+  : [];
 let rules = 0;
 for (const f of files) {
   const ns = `m-${f.replace(/\.css$/, '')}`;
-  const out = postcss([plugin(ns)])
-    .process(fs.readFileSync(path.join(IN_DIR, f), 'utf8'), { from: undefined });
+  const out = postcss([plugin(ns)]).process(fs.readFileSync(path.join(IN_DIR, f), 'utf8'), {
+    from: undefined,
+  });
   fs.writeFileSync(path.join(OUT_DIR, f), out.css, 'utf8');
   out.root.walkRules(() => rules++);
 }
 
-console.log(`shared stylesheet published (${(shared.length / 1024).toFixed(1)} KB, hash ${sharedHash})`);
+console.log(
+  `shared stylesheet published (${(shared.length / 1024).toFixed(1)} KB, hash ${sharedHash})`,
+);
 console.log(`namespaced ${files.length} module stylesheets (${rules} rules)`);

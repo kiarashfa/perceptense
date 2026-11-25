@@ -20,7 +20,10 @@ const rounded = Buffer.from(source);
 const square = Buffer.from(source.replace(/ rx="[\d.]+"/, ''));
 
 const png = (svg, size) =>
-  sharp(svg, { density: (72 * size) / GRID }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+  sharp(svg, { density: (72 * size) / GRID })
+    .resize(size, size)
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 
 /** An ICO file whose entries are PNG-compressed images. */
 function ico(entries) {

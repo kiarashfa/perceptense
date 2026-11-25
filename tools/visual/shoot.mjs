@@ -27,7 +27,9 @@ const DETERMINISM = () => {
   // Seeded PRNG so quizzes/games pick the same items every run.
   let seed = 0x2f6e2b1;
   Math.random = () => {
-    seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
     return ((seed >>> 0) % 1e6) / 1e6;
   };
   // Freeze the clock: several modules render "now" into the DOM.
@@ -35,8 +37,12 @@ const DETERMINISM = () => {
   const RealDate = Date;
   // eslint-disable-next-line no-global-assign
   Date = class extends RealDate {
-    constructor(...a) { return a.length ? new RealDate(...a) : new RealDate(FIXED); }
-    static now() { return FIXED; }
+    constructor(...a) {
+      return a.length ? new RealDate(...a) : new RealDate(FIXED);
+    }
+    static now() {
+      return FIXED;
+    }
   };
   Date.UTC = RealDate.UTC;
   Date.parse = RealDate.parse;

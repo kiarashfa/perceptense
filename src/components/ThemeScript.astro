@@ -7,6 +7,7 @@
  * flash the wrong theme.
  */
 ---
+
 <script is:inline>
   (function () {
     var saved = null;
@@ -16,7 +17,8 @@
     var theme = saved || 'auto';
     document.documentElement.setAttribute('data-theme', theme);
 
-    var dark = theme === 'dark' ||
+    var dark =
+      theme === 'dark' ||
       (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#1c1c1a' : '#ffffff');

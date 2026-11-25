@@ -9,7 +9,7 @@
     "build": "npm run data && npm run icons && npm run css && astro build && npm run redirects && npm run search",
     "search": "pagefind --site dist",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check && npm run format:check",
     "data": "python tools/build_data.py",
     "css": "node tools/build-styles.mjs",
     "brand": "node scripts/brand/brand.ts",
@@ -24,7 +24,9 @@
     "icons": "python tools/build_icon_css.py",
     "favicons": "node tools/build-favicons.mjs",
     "icons:fetch": "python tools/build_icons.py && python tools/build_icon_css.py && python tools/wire_icons.py",
-    "redirects": "python tools/build_redirects.py"
+    "redirects": "python tools/build_redirects.py",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -37,6 +39,8 @@
     "pngjs": "^7.0.0",
     "postcss": "^8.5.6",
     "postcss-selector-parser": "^7.1.0",
+    "prettier": "3.9.10",
+    "prettier-plugin-astro": "1.1.2",
     "sharp": "0.35.5",
     "typescript": "^6.0.3"
   }

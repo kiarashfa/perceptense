@@ -86,7 +86,12 @@ export function rolodex(wrap: HTMLElement, opts: Options): void {
       let d: number;
       if (opts.horizontal) {
         if (sideways) d = e.deltaX;
-        else if (e.shiftKey || !opts.wheelOnFrontOnly || (e.target as Element).closest('.rx-item.is-front')) d = e.deltaY;
+        else if (
+          e.shiftKey ||
+          !opts.wheelOnFrontOnly ||
+          (e.target as Element).closest('.rx-item.is-front')
+        )
+          d = e.deltaY;
         else return;
       } else {
         if (sideways) return;
@@ -103,7 +108,15 @@ export function rolodex(wrap: HTMLElement, opts: Options): void {
 
   // Mouse drag and touch swipe share one path through pointer events. The
   // element's touch-action leaves the other axis to the page.
-  let drag: { id: number; start: number; from: number; last: number; lastT: number; vel: number; active: boolean } | null = null;
+  let drag: {
+    id: number;
+    start: number;
+    from: number;
+    last: number;
+    lastT: number;
+    vel: number;
+    active: boolean;
+  } | null = null;
   let swallowClick = false;
   const coord = (e: PointerEvent) => (opts.horizontal ? e.clientX : e.clientY);
 
@@ -111,7 +124,15 @@ export function rolodex(wrap: HTMLElement, opts: Options): void {
     if (e.button !== 0) return;
     swallowClick = false;
     const p = coord(e);
-    drag = { id: e.pointerId, start: p, from: target, last: p, lastT: e.timeStamp, vel: 0, active: false };
+    drag = {
+      id: e.pointerId,
+      start: p,
+      from: target,
+      last: p,
+      lastT: e.timeStamp,
+      vel: 0,
+      active: false,
+    };
   });
   el.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;

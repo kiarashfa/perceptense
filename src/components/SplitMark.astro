@@ -10,6 +10,7 @@ const { heading = false } = Astro.props;
 const Word = heading ? 'h1' : 'div';
 const label = 'Perceptense, blend of perception and sense';
 ---
+
 <div class="etym-host">
   <div class="etym" data-etym>
     <Word
@@ -19,7 +20,13 @@ const label = 'Perceptense, blend of perception and sense';
       role={heading ? undefined : 'button'}
       tabindex={heading ? undefined : '0'}
     >
-      <span class="etym-piece etym-left">Percept<span class="add">ion</span></span><span class="etym-plus">+</span><span class="etym-piece etym-right"><span class="add">s</span>ense</span>
+      <span class="etym-piece etym-left">
+        Percept<span class="add">ion</span>
+      </span>
+      <span class="etym-plus">+</span>
+      <span class="etym-piece etym-right">
+        <span class="add">s</span>ense
+      </span>
     </Word>
     <div class="etym-note">
       <b>Perception</b> meets <b>sense</b>.

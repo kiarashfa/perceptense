@@ -1,4 +1,3 @@
-
 /* ── Time Zone Clock Grid ── */
 .tz-clock-grid {
   display: grid;
@@ -13,17 +12,35 @@
   text-align: center;
   position: relative;
 }
-.tz-city { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
-.tz-time { font-size: 22px; font-weight: 500; color: var(--color-text-primary); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.tz-city {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.tz-time {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+}
 .tz-day-night {
   display: inline-block;
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   margin-right: 3px;
   vertical-align: middle;
 }
-.tz-day { background: #F5C842; }
-.tz-night { background: #4E6490; }
+.tz-day {
+  background: #f5c842;
+}
+.tz-night {
+  background: #4e6490;
+}
 /* ── Estimation game ── */
 .game-card {
   background: var(--color-background-secondary);
@@ -31,8 +48,19 @@
   padding: 14px 14px 12px;
   margin-bottom: 8px;
 }
-.game-q { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; line-height: 1.5; }
-.game-opts { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
+.game-q {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.game-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 6px;
+}
 .game-opt {
   font-size: 12px;
   padding: 5px 12px;
@@ -43,17 +71,53 @@
   cursor: pointer;
   transition: background 0.1s;
 }
-.game-opt:hover { background: var(--color-background-tertiary); }
-.game-opt.correct { background: #EAF3DE; border-color: #97C459; color: #27500A; }
-.game-opt.wrong   { background: #FCEBEB; border-color: #F09595; color: #791F1F; }
-.game-opt:disabled { cursor: default; }
-.game-feedback { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; min-height: 18px; }
-.game-score-val { font-size: 16px; font-weight: 500; color: var(--color-text-primary); min-width: 40px; }
+.game-opt:hover {
+  background: var(--color-background-tertiary);
+}
+.game-opt.correct {
+  background: #eaf3de;
+  border-color: #97c459;
+  color: #27500a;
+}
+.game-opt.wrong {
+  background: #fcebeb;
+  border-color: #f09595;
+  color: #791f1f;
+}
+.game-opt:disabled {
+  cursor: default;
+}
+.game-feedback {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  min-height: 18px;
+}
+.game-score-val {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  min-width: 40px;
+}
 /* ── SVG label helper ── */
-.svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.svg-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 /* ── Dot grid ── */
-.dot-grid { display: flex; flex-wrap: wrap; gap: 2px; line-height: 1; }
-.dot-grid span { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  line-height: 1;
+}
+.dot-grid span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
 .planet-input-row {
   display: flex;
   align-items: center;
@@ -61,61 +125,175 @@
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-.planet-input-row label { font-size: 12px; color: var(--color-text-secondary); }
-.planet-card-unit { font-size: 11px; font-weight: 400; color: var(--color-text-tertiary); margin-left: 2px; }
-.planet-color-mercury { background: #9E9E9E; }
-.planet-color-venus { background: #D4A843; }
-.planet-color-earth { background: var(--accent); }
-.planet-color-moon { background: #D3D3D3; }
-.planet-color-mars { background: #C1440E; }
-.planet-color-jupiter { background: #C88B3A; }
-.planet-color-saturn { background: #B5A26A; }
-.planet-color-uranus { background: #7DE8E8; }
-.planet-color-neptune { background: #5B6FE4; }
-.planet-color-pluto { background: #6B6B6B; }
-.u-ml-6px { margin-left: 6px; }
-.u-bg-hex-b5d4f4 { background: #B5D4F4; }
-.u-bg-hex-378add { background: #2276CA; }
-.u-text-hex-fff { color: #fff; }
-.u-w-100-pct { width: 100%; }
-.u-bg-hex-0c447c { background: #0C447C; }
-.u-bg-hex-534ab7 { background: #534AB7; }
-.u-w-0-48-pct { width: 0.48%; }
-.u-bg-hex-afa9ec { background: #AFA9EC; }
-.u-w-0-022-pct { width: 0.022%; }
-.u-bg-hex-cecbf6 { background: #CECBF6; }
-.u-w-0-00040-pct { width: 0.00040%; }
-.u-maxw-700px { max-width: 700px; }
-.u-fill-hex-4e99a3 { fill: var(--accent); }
-.u-w-0-07-pct { width: 0.07%; }
-.u-w-1-1-pct { width: 1.1%; }
-.u-bg-hex-5dcaa5 { background: #5DCAA5; }
-.u-bg-hex-1d9e75 { background: #188160; }
-.u-bg-hex-085041 { background: #085041; }
-.u-text-hex-9fe1cb { color: #9FE1CB; }
-.u-bg-hex-04342c { background: #04342C; }
-.u-text-hex-5dcaa5 { color: #5DCAA5; }
-.u-w-8px { width: 8px; }
-.u-h-8px { height: 8px; }
-.u-radius-50-pct { border-radius: 50%; }
-.u-ml-auto { margin-left: auto; }
-.u-maxh-280px { max-height: 280px; }
-.u-w-80px-important { width: 80px !important; }
-.u-lh-1-9 { line-height: 1.9; }
-.u-minw-500px { min-width: 500px; }
-.u-gridcols-1fr-auto-1fr { grid-template-columns: 1fr auto 1fr; }
-.u-p-14px-12px { padding: 14px 12px; }
-.u-p-0-4px { padding: 0 4px; }
-.u-minw-70px { min-width: 70px; }
-.u-maxw-640px { max-width: 640px; }
-.u-w-80px { width: 80px; }
-.u-p-0-16px { padding: 0 16px; }
-.u-maxw-680px { max-width: 680px; }
-.u-p-10px { padding: 10px; }
-.u-p-3px-10px { padding: 3px 10px; }
-.u-w-6px { width: 6px; }
-.u-text-hex-f09595 { color: #F09595; }
-.u-mt-3px { margin-top: 3px; }
+.planet-input-row label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+.planet-card-unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  margin-left: 2px;
+}
+.planet-color-mercury {
+  background: #9e9e9e;
+}
+.planet-color-venus {
+  background: #d4a843;
+}
+.planet-color-earth {
+  background: var(--accent);
+}
+.planet-color-moon {
+  background: #d3d3d3;
+}
+.planet-color-mars {
+  background: #c1440e;
+}
+.planet-color-jupiter {
+  background: #c88b3a;
+}
+.planet-color-saturn {
+  background: #b5a26a;
+}
+.planet-color-uranus {
+  background: #7de8e8;
+}
+.planet-color-neptune {
+  background: #5b6fe4;
+}
+.planet-color-pluto {
+  background: #6b6b6b;
+}
+.u-ml-6px {
+  margin-left: 6px;
+}
+.u-bg-hex-b5d4f4 {
+  background: #b5d4f4;
+}
+.u-bg-hex-378add {
+  background: #2276ca;
+}
+.u-text-hex-fff {
+  color: #fff;
+}
+.u-w-100-pct {
+  width: 100%;
+}
+.u-bg-hex-0c447c {
+  background: #0c447c;
+}
+.u-bg-hex-534ab7 {
+  background: #534ab7;
+}
+.u-w-0-48-pct {
+  width: 0.48%;
+}
+.u-bg-hex-afa9ec {
+  background: #afa9ec;
+}
+.u-w-0-022-pct {
+  width: 0.022%;
+}
+.u-bg-hex-cecbf6 {
+  background: #cecbf6;
+}
+.u-w-0-00040-pct {
+  width: 0.0004%;
+}
+.u-maxw-700px {
+  max-width: 700px;
+}
+.u-fill-hex-4e99a3 {
+  fill: var(--accent);
+}
+.u-w-0-07-pct {
+  width: 0.07%;
+}
+.u-w-1-1-pct {
+  width: 1.1%;
+}
+.u-bg-hex-5dcaa5 {
+  background: #5dcaa5;
+}
+.u-bg-hex-1d9e75 {
+  background: #188160;
+}
+.u-bg-hex-085041 {
+  background: #085041;
+}
+.u-text-hex-9fe1cb {
+  color: #9fe1cb;
+}
+.u-bg-hex-04342c {
+  background: #04342c;
+}
+.u-text-hex-5dcaa5 {
+  color: #5dcaa5;
+}
+.u-w-8px {
+  width: 8px;
+}
+.u-h-8px {
+  height: 8px;
+}
+.u-radius-50-pct {
+  border-radius: 50%;
+}
+.u-ml-auto {
+  margin-left: auto;
+}
+.u-maxh-280px {
+  max-height: 280px;
+}
+.u-w-80px-important {
+  width: 80px !important;
+}
+.u-lh-1-9 {
+  line-height: 1.9;
+}
+.u-minw-500px {
+  min-width: 500px;
+}
+.u-gridcols-1fr-auto-1fr {
+  grid-template-columns: 1fr auto 1fr;
+}
+.u-p-14px-12px {
+  padding: 14px 12px;
+}
+.u-p-0-4px {
+  padding: 0 4px;
+}
+.u-minw-70px {
+  min-width: 70px;
+}
+.u-maxw-640px {
+  max-width: 640px;
+}
+.u-w-80px {
+  width: 80px;
+}
+.u-p-0-16px {
+  padding: 0 16px;
+}
+.u-maxw-680px {
+  max-width: 680px;
+}
+.u-p-10px {
+  padding: 10px;
+}
+.u-p-3px-10px {
+  padding: 3px 10px;
+}
+.u-w-6px {
+  width: 6px;
+}
+.u-text-hex-f09595 {
+  color: #f09595;
+}
+.u-mt-3px {
+  margin-top: 3px;
+}
 
 /* ── Calendar Tabs ── */
 .cal-tab-active {
@@ -148,18 +326,53 @@
 }
 
 /* --- Timezone bar city-marker labels: theme-safe --- */
-.tz-lbl-blue { fill: #1E74CC; stroke: #1E74CC; }
-.tz-lbl-mint { fill: #288062; stroke: #288062; }
-.tz-lbl-green { fill: #2A8063; stroke: #2A8063; }
-.tz-lbl-red { fill: #C1440E; stroke: #C1440E; }
-html[data-theme="dark"] .tz-lbl-blue { fill: #B5D4F4; stroke: #B5D4F4; }
-html[data-theme="dark"] .tz-lbl-mint { fill: #9FE1CB; stroke: #9FE1CB; }
-html[data-theme="dark"] .tz-lbl-green { fill: #5DCAA5; stroke: #5DCAA5; }
-html[data-theme="dark"] .tz-lbl-red { fill: #ED5411; stroke: #ED5411; }
-@media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .tz-lbl-blue { fill: #B5D4F4; stroke: #B5D4F4; }
-  html[data-theme="auto"] .tz-lbl-mint { fill: #9FE1CB; stroke: #9FE1CB; }
-  html[data-theme="auto"] .tz-lbl-green { fill: #5DCAA5; stroke: #5DCAA5; }
-  html[data-theme="auto"] .tz-lbl-red { fill: #ED5411; stroke: #ED5411; }
+.tz-lbl-blue {
+  fill: #1e74cc;
+  stroke: #1e74cc;
 }
-  
+.tz-lbl-mint {
+  fill: #288062;
+  stroke: #288062;
+}
+.tz-lbl-green {
+  fill: #2a8063;
+  stroke: #2a8063;
+}
+.tz-lbl-red {
+  fill: #c1440e;
+  stroke: #c1440e;
+}
+html[data-theme='dark'] .tz-lbl-blue {
+  fill: #b5d4f4;
+  stroke: #b5d4f4;
+}
+html[data-theme='dark'] .tz-lbl-mint {
+  fill: #9fe1cb;
+  stroke: #9fe1cb;
+}
+html[data-theme='dark'] .tz-lbl-green {
+  fill: #5dcaa5;
+  stroke: #5dcaa5;
+}
+html[data-theme='dark'] .tz-lbl-red {
+  fill: #ed5411;
+  stroke: #ed5411;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .tz-lbl-blue {
+    fill: #b5d4f4;
+    stroke: #b5d4f4;
+  }
+  html[data-theme='auto'] .tz-lbl-mint {
+    fill: #9fe1cb;
+    stroke: #9fe1cb;
+  }
+  html[data-theme='auto'] .tz-lbl-green {
+    fill: #5dcaa5;
+    stroke: #5dcaa5;
+  }
+  html[data-theme='auto'] .tz-lbl-red {
+    fill: #ed5411;
+    stroke: #ed5411;
+  }
+}

@@ -29,6 +29,7 @@ DESC_MIN, DESC_MAX = 70, 165
 
 FRONTMATTER = re.compile(r'^---\r?\n[\s\S]*?\r?\n---\r?\n')
 SCRIPT_OR_STYLE = re.compile(r'<(script|style)\b[^>]*>[\s\S]*?</\1>', re.I)
+SPACE_EXPR = re.compile(r"""\{(['"]) \1\}""")   # {' '}, which Astro renders as a space
 
 
 def read(path: Path) -> str:
@@ -41,6 +42,11 @@ def text(s: str) -> str:
     return re.sub(r'\s+', ' ', html.unescape(s)).strip()
 
 
+def el_text(el) -> str:
+    """Text of a parsed element with HTML whitespace collapsed, as a browser shows it."""
+    return re.sub(r'[ \t\n\r\f]+', ' ', el.get_text(' ', strip=True))
+
+
 def slugify(s: str) -> str:
     s = text(s).replace('&', ' and ')
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
@@ -51,7 +57,7 @@ def slugify(s: str) -> str:
 def page_markup(slug: str) -> str:
     """The template of a module page, without frontmatter, scripts or styles."""
     raw = read(PAGES / f'{slug}.astro')
-    return SCRIPT_OR_STYLE.sub('', FRONTMATTER.sub('', raw, count=1))
+    return SPACE_EXPR.sub(' ', SCRIPT_OR_STYLE.sub('', FRONTMATTER.sub('', raw, count=1)))
 
 
 def main() -> int:
@@ -73,12 +79,12 @@ def main() -> int:
         body = BeautifulSoup(page_markup(mod['slug']), 'lxml')
 
         subtitle = body.find(class_='module-subtitle')
-        mod['subtitle'] = subtitle.get_text(' ', strip=True) if subtitle else ''
+        mod['subtitle'] = el_text(subtitle) if subtitle else ''
 
         seen: dict[str, int] = {}
         sections = []
         for sec in body.find_all(class_='sec'):
-            label = sec.get_text(' ', strip=True)
+            label = el_text(sec)
             s = slugify(label)
             seen[s] = seen.get(s, 0) + 1
             if seen[s] > 1:
@@ -91,7 +97,7 @@ def main() -> int:
             q = block.find(class_='qa-q')
             a = block.find(class_='qa-ans')
             if q and a:
-                qa.append({'q': q.get_text(' ', strip=True), 'a': a.get_text(' ', strip=True)})
+                qa.append({'q': el_text(q), 'a': el_text(a)})
         mod['qa'] = qa
 
         # Controls a reader can actually work; the About page counts these.

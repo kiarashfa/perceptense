@@ -20,14 +20,26 @@
   content: '';
   position: absolute;
   inset: -10px -8% -10px -8%;
-  background:
-    radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, #4E99A3 11%, transparent) 0%, transparent 75%);
+  background: radial-gradient(
+    60% 60% at 50% 50%,
+    color-mix(in srgb, #4e99a3 11%, transparent) 0%,
+    transparent 75%
+  );
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-          mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
   z-index: 0;
 }
-.etym > * { position: relative; z-index: 1; }
+.etym > * {
+  position: relative;
+  z-index: 1;
+}
 .etym-word {
   margin: 0;
   font-family: Georgia, serif;
@@ -53,8 +65,9 @@
   display: inline-flex;
   align-items: baseline;
   flex-shrink: 0;
-  transition: transform 0.85s cubic-bezier(0.32, 0.72, 0.24, 1),
-              color 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+  transition:
+    transform 0.85s cubic-bezier(0.32, 0.72, 0.24, 1),
+    color 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
 }
 .etym-piece .add {
   display: inline-block;
@@ -63,9 +76,10 @@
   max-width: 0;
   overflow: hidden;
   transform: translateY(3px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s,
-              max-width 0.85s cubic-bezier(0.32, 0.72, 0.24, 1) 0.18s,
-              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  transition:
+    opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s,
+    max-width 0.85s cubic-bezier(0.32, 0.72, 0.24, 1) 0.18s,
+    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
   white-space: nowrap;
 }
 .etym-plus {
@@ -79,14 +93,21 @@
   transform: scale(0.4);
   align-self: center;
   flex-shrink: 0;
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.45s,
-              max-width 0.7s cubic-bezier(0.32, 0.72, 0.24, 1) 0.25s,
-              transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s;
+  transition:
+    opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.45s,
+    max-width 0.7s cubic-bezier(0.32, 0.72, 0.24, 1) 0.25s,
+    transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) 0.45s;
 }
 /* Open state: pieces drift apart, ink turns teal,
    inserted letters fade in greyed, + appears */
-.etym.open .etym-left  { transform: translateX(-5px); color: var(--accent-text); }
-.etym.open .etym-right { transform: translateX(5px); color: var(--accent-text); }
+.etym.open .etym-left {
+  transform: translateX(-5px);
+  color: var(--accent-text);
+}
+.etym.open .etym-right {
+  transform: translateX(5px);
+  color: var(--accent-text);
+}
 .etym.open .etym-piece .add {
   color: var(--color-text-tertiary);
   opacity: 1;
@@ -106,13 +127,21 @@
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
-              opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.55s,
-              margin-top 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  transition:
+    max-height 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.4s,
+    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.55s,
+    margin-top 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
   text-align: center;
 }
-.etym.open .etym-note { max-height: 60px; opacity: 1; margin-top: 16px; }
-.etym-note b { color: var(--color-text-primary); font-weight: 600; }
+.etym.open .etym-note {
+  max-height: 60px;
+  opacity: 1;
+  margin-top: 16px;
+}
+.etym-note b {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
 
 /* Line under the mark */
 .etym-sub {

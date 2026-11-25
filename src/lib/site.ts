@@ -7,7 +7,21 @@ import categories from '../data/categories.json';
 /** Collection sizes, for copy that states them. */
 export const counts = { modules: modules.length, categories: categories.length };
 
-const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const WORDS = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+];
 
 /** A count in words up to twelve, in digits beyond. */
 export const spelled = (n: number): string => WORDS[n] ?? String(n);

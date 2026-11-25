@@ -1,85 +1,162 @@
-.wine-btn { font-size:12px; padding:3px 10px; border-radius:99px; }
-.wine-btn.active { background:var(--color-text-primary); color:var(--color-background-primary); border-color:var(--color-text-primary); }
-.taste-bar-label { font-size:11px; color:var(--color-text-secondary); width:72px; flex-shrink:0; text-align:right; }
-.taste-bar-track { flex:1; background:var(--color-background-secondary); border-radius:3px; height:8px; overflow:hidden; }
+.wine-btn {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.wine-btn.active {
+  background: var(--color-text-primary);
+  color: var(--color-background-primary);
+  border-color: var(--color-text-primary);
+}
+.taste-bar-label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  width: 72px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.taste-bar-track {
+  flex: 1;
+  background: var(--color-background-secondary);
+  border-radius: 3px;
+  height: 8px;
+  overflow: hidden;
+}
 
-.wine-fill-body { background:#A32D2D; }
-html[data-theme="dark"] .wine-fill-body { background:#cc4646; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wine-fill-body { background:#cc4646; } }
+.wine-fill-body {
+  background: #a32d2d;
+}
+html[data-theme='dark'] .wine-fill-body {
+  background: #cc4646;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wine-fill-body {
+    background: #cc4646;
+  }
+}
 
-.wine-fill-tannin { background:#712B13; }
-html[data-theme="dark"] .wine-fill-tannin { background:#cd4e22; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wine-fill-tannin { background:#cd4e22; } }
+.wine-fill-tannin {
+  background: #712b13;
+}
+html[data-theme='dark'] .wine-fill-tannin {
+  background: #cd4e22;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wine-fill-tannin {
+    background: #cd4e22;
+  }
+}
 
-.wine-fill-acidity { background:#27500A; }
-html[data-theme="dark"] .wine-fill-acidity { background:#428611; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wine-fill-acidity { background:#428611; } }
+.wine-fill-acidity {
+  background: #27500a;
+}
+html[data-theme='dark'] .wine-fill-acidity {
+  background: #428611;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wine-fill-acidity {
+    background: #428611;
+  }
+}
 
-.wine-fill-fruit { background:#633806; }
-html[data-theme="dark"] .wine-fill-fruit { background:#b0640b; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wine-fill-fruit { background:#b0640b; } }
+.wine-fill-fruit {
+  background: #633806;
+}
+html[data-theme='dark'] .wine-fill-fruit {
+  background: #b0640b;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wine-fill-fruit {
+    background: #b0640b;
+  }
+}
 
-.wine-fill-oak { background:#854F0B; }
-html[data-theme="dark"] .wine-fill-oak { background:#ab650e; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wine-fill-oak { background:#ab650e; } }
+.wine-fill-oak {
+  background: #854f0b;
+}
+html[data-theme='dark'] .wine-fill-oak {
+  background: #ab650e;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wine-fill-oak {
+    background: #ab650e;
+  }
+}
 
 /* ABV calculator */
-.calc-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
-@media(max-width:480px){ .calc-row { grid-template-columns:1fr; } }
+.calc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 480px) {
+  .calc-row {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* Beer grid fix — responsive with minimum width */
-.beer-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:8px; }
-@media(max-width:480px){ .beer-grid { grid-template-columns:1fr; } }
+.beer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .beer-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 .u-w-100pct {
-  width:100%;
+  width: 100%;
 }
 
 .drinks-text {
-  font-size:12px;
-  color:var(--color-text-secondary);
-  margin-top:3px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 3px;
 }
 
 .drinks-spacing {
-  margin-top:12px;
-  border-top:0.5px solid var(--color-border-tertiary);
-  padding-top:12px;
+  margin-top: 12px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  padding-top: 12px;
 }
 
 .unit-definition {
-  font-size:11px;
-  color:var(--color-text-secondary);
-  margin-bottom:10px;
-  line-height:1.5;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+  line-height: 1.5;
 }
 
 .calcunits-control {
-  font-size:12px;
-  padding:5px 14px;
-  margin-bottom:8px;
+  font-size: 12px;
+  padding: 5px 14px;
+  margin-bottom: 8px;
 }
 
 .calc-result {
-  font-size:12px;
-  color:var(--color-text-secondary);
-  line-height:1.6;
-  display:none;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  display: none;
 }
 
 .drinks-media {
-  width:100%;
-  height:auto;
-  display:block;
-  max-height:160px;
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 160px;
 }
 
 .fermentation-diagram {
-  width:100%;
-  height:auto;
-  display:block;
-  margin-bottom:12px;
-  max-height:90px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 12px;
+  max-height: 90px;
 }
 
 .tint-panel {
@@ -89,8 +166,8 @@ html[data-theme="dark"] .wine-fill-oak { background:#ab650e; }
   border: var(--tint-border);
 }
 .tint-panel-amber {
-  --tint-background: #FAEEDA;
-  --tint-border: 0.5px solid #EF9F27;
+  --tint-background: #faeeda;
+  --tint-border: 0.5px solid #ef9f27;
 }
 
 .tint-title {
@@ -109,295 +186,418 @@ html[data-theme="dark"] .wine-fill-oak { background:#ab650e; }
   color: var(--tint-color);
 }
 .tint-desc-amber {
-  --tint-color: #854F0B;
+  --tint-color: #854f0b;
 }
 
 .tint-panel-red {
-  --tint-background: #FCEBEB;
-  --tint-border: 0.5px solid #F09595;
+  --tint-background: #fcebeb;
+  --tint-border: 0.5px solid #f09595;
 }
 
 .tint-title-red {
-  --tint-color: #791F1F;
+  --tint-color: #791f1f;
 }
 
 .tint-desc-red {
-  --tint-color: #A32D2D;
+  --tint-color: #a32d2d;
 }
 
 .tint-panel-blue {
-  --tint-background: #E6F1FB;
-  --tint-border: 0.5px solid #85B7EB;
+  --tint-background: #e6f1fb;
+  --tint-border: 0.5px solid #85b7eb;
 }
 
 .tint-title-blue {
-  --tint-color: #0C447C;
+  --tint-color: #0c447c;
 }
 
 .tint-desc-blue {
-  --tint-color: #185FA5;
+  --tint-color: #185fa5;
 }
 
 .tint-panel-green {
-  --tint-background: #EAF3DE;
-  --tint-border: 0.5px solid #97C459;
+  --tint-background: #eaf3de;
+  --tint-border: 0.5px solid #97c459;
 }
 
 .tint-title-green {
-  --tint-color: #27500A;
+  --tint-color: #27500a;
 }
 
 .tint-desc-green {
-  --tint-color: #3B6D11;
+  --tint-color: #3b6d11;
 }
 
 .tint-panel-purple {
-  --tint-background: #EEEDFE;
-  --tint-border: 0.5px solid #AFA9EC;
+  --tint-background: #eeedfe;
+  --tint-border: 0.5px solid #afa9ec;
 }
 
 .tint-title-purple {
-  --tint-color: #3C3489;
+  --tint-color: #3c3489;
 }
 
 .tint-desc-purple {
-  --tint-color: #534AB7;
+  --tint-color: #534ab7;
 }
 
 .tint-panel-coral {
-  --tint-background: #FAECE7;
-  --tint-border: 0.5px solid #F0997B;
+  --tint-background: #faece7;
+  --tint-border: 0.5px solid #f0997b;
 }
 
 .tint-title-coral {
-  --tint-color: #712B13;
+  --tint-color: #712b13;
 }
 
 .tint-desc-coral {
-  --tint-color: #993C1D;
+  --tint-color: #993c1d;
 }
 
 .beer-labels-section {
-  margin-top:12px;
-  border-top:0.5px solid var(--color-border-tertiary);
-  padding-top:10px;
+  margin-top: 12px;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  padding-top: 10px;
 }
 
 .ibu-gradient {
-  position:relative;
-  height:16px;
-  border-radius:3px;
-  overflow:hidden;
-  margin-bottom:4px;
-  background:linear-gradient(to right, #F5E6D3 0%, #D4A679 30%, #8B5A2B 60%, #3C2415 100%);
+  position: relative;
+  height: 16px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  background: linear-gradient(to right, #f5e6d3 0%, #d4a679 30%, #8b5a2b 60%, #3c2415 100%);
 }
 
 .ibu-scale-labels {
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
 }
 
 .scale-end-label {
-  font-size:9px;
-  color:rgba(255,255,255,0.9);
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.9);
 }
 .scale-end-label-light {
-  color:#1a1a18;
+  color: #1a1a18;
 }
 
 .scale-desc {
-  font-size:10px;
-  color:var(--color-text-secondary);
-  line-height:1.5;
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 
 .srm-gradient {
-  height:16px;
-  border-radius:3px;
-  overflow:hidden;
-  margin-bottom:4px;
-  background:linear-gradient(to right, #FFE88A, #F8BB35, #C07C27, #8C4A0A, #4A1A00, #1A0800);
+  height: 16px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  background: linear-gradient(to right, #ffe88a, #f8bb35, #c07c27, #8c4a0a, #4a1a00, #1a0800);
 }
 
 .cocktail-diagram {
-  width:100%;
-  height:auto;
-  display:block;
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .coffee-drink-name {
-  font-size:16px;
-  font-weight:500;
-  color:var(--color-text-primary);
-  margin-bottom:4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
 }
 
 .coffee-drink-bar {
-  height:28px;
-  border-radius:3px;
-  display:flex;
-  overflow:hidden;
-  margin-bottom:4px;
+  height: 28px;
+  border-radius: 3px;
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 4px;
 }
 
 .coffee-legend {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  font-size:11px;
-  color:var(--color-text-secondary);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--color-text-secondary);
 }
 
 .coffee-legend-item {
-  display:flex;
-  align-items:center;
-  gap:4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .swatch-espresso {
-  width:10px;
-  height:10px;
-  background:#3C2415;
-  border-radius:2px;
-  display:inline-block;
-  border:1px solid var(--color-text-tertiary);
+  width: 10px;
+  height: 10px;
+  background: #3c2415;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid var(--color-text-tertiary);
 }
 
 .swatch-steamed-milk {
-  width:10px;
-  height:10px;
-  background:#D4A679;
-  border-radius:2px;
-  display:inline-block;
-  border:1px solid var(--color-text-tertiary);
+  width: 10px;
+  height: 10px;
+  background: #d4a679;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid var(--color-text-tertiary);
 }
 
 .swatch-milk-foam {
-  width:10px;
-  height:10px;
-  background:#F5E6D3;
-  border-radius:2px;
-  display:inline-block;
-  border:1px solid var(--color-text-tertiary);
+  width: 10px;
+  height: 10px;
+  background: #f5e6d3;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid var(--color-text-tertiary);
 }
 
 .swatch-hot-water {
-  width:10px;
-  height:10px;
-  background:#B8D4E8;
-  border-radius:2px;
-  display:inline-block;
-  border:1px solid var(--color-text-tertiary);
+  width: 10px;
+  height: 10px;
+  background: #b8d4e8;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1px solid var(--color-text-tertiary);
 }
 
 .coffee-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(270px,1fr));
-  gap:12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
 }
 
 .winemaking-diagram {
-  width:100%;
-  height:auto;
-  display:block;
-  margin-bottom:10px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
 }
 
 .wine-type-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
-  gap:10px;
-  margin-bottom:10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .wine-display {
-  background:var(--color-background-secondary);
-  border-radius:var(--border-radius-lg);
-  padding:13px 15px;
-  margin-top:8px;
-  min-height:120px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 13px 15px;
+  margin-top: 8px;
+  min-height: 120px;
 }
 
 .wine-label-card {
-  border:0.5px solid var(--color-border-tertiary);
-  border-radius:var(--border-radius-md);
-  padding:10px;
-  font-size:11px;
-  color:var(--color-text-secondary);
-  line-height:1.7;
-  background:var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 10px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  background: var(--color-background-secondary);
 }
 
 .pairing-diagram {
-  width:100%;
-  height:auto;
-  display:block;
-  margin-bottom:8px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
 }
-  
-.wm-belt-band { fill:#EAF3DE; opacity:0.4; }
-html[data-theme="dark"] .wm-belt-band { fill:#132605; opacity:0.6; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-belt-band { fill:#132605; opacity:0.6; } }
 
-.wm-belt-label { fill:#27500A; }
-html[data-theme="dark"] .wm-belt-label { fill:#4d9d14; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-belt-label { fill:#4d9d14; } }
+.wm-belt-band {
+  fill: #eaf3de;
+  opacity: 0.4;
+}
+html[data-theme='dark'] .wm-belt-band {
+  fill: #132605;
+  opacity: 0.6;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-belt-band {
+    fill: #132605;
+    opacity: 0.6;
+  }
+}
 
-.wm-c-red { fill:#A32D2D; }
-html[data-theme="dark"] .wm-c-red { fill:#d66a6a; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-red { fill:#d66a6a; } }
+.wm-belt-label {
+  fill: #27500a;
+}
+html[data-theme='dark'] .wm-belt-label {
+  fill: #4d9d14;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-belt-label {
+    fill: #4d9d14;
+  }
+}
 
-.wm-c-orange { fill:#b84823; }
-html[data-theme="dark"] .wm-c-orange { fill:#dc6b45; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-orange { fill:#dc6b45; } }
+.wm-c-red {
+  fill: #a32d2d;
+}
+html[data-theme='dark'] .wm-c-red {
+  fill: #d66a6a;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-red {
+    fill: #d66a6a;
+  }
+}
 
-.wm-c-amber { fill:#9a610b; }
-html[data-theme="dark"] .wm-c-amber { fill:#ef9f27; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-amber { fill:#ef9f27; } }
+.wm-c-orange {
+  fill: #b84823;
+}
+html[data-theme='dark'] .wm-c-orange {
+  fill: #dc6b45;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-orange {
+    fill: #dc6b45;
+  }
+}
 
-.wm-c-indigo { fill:#534AB7; }
-html[data-theme="dark"] .wm-c-indigo { fill:#8a84ce; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-indigo { fill:#8a84ce; } }
+.wm-c-amber {
+  fill: #9a610b;
+}
+html[data-theme='dark'] .wm-c-amber {
+  fill: #ef9f27;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-amber {
+    fill: #ef9f27;
+  }
+}
 
-.wm-c-indigo2 { fill:#4A3A7A; }
-html[data-theme="dark"] .wm-c-indigo2 { fill:#9484c4; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-indigo2 { fill:#9484c4; } }
+.wm-c-indigo {
+  fill: #534ab7;
+}
+html[data-theme='dark'] .wm-c-indigo {
+  fill: #8a84ce;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-indigo {
+    fill: #8a84ce;
+  }
+}
 
-.wm-c-blue { fill:#185FA5; }
-html[data-theme="dark"] .wm-c-blue { fill:#3b90e3; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-blue { fill:#3b90e3; } }
+.wm-c-indigo2 {
+  fill: #4a3a7a;
+}
+html[data-theme='dark'] .wm-c-indigo2 {
+  fill: #9484c4;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-indigo2 {
+    fill: #9484c4;
+  }
+}
 
-.wm-c-green { fill:#3B6D11; }
-html[data-theme="dark"] .wm-c-green { fill:#559e19; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-green { fill:#559e19; } }
+.wm-c-blue {
+  fill: #185fa5;
+}
+html[data-theme='dark'] .wm-c-blue {
+  fill: #3b90e3;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-blue {
+    fill: #3b90e3;
+  }
+}
 
-.wm-c-green2 { fill:#27500A; }
-html[data-theme="dark"] .wm-c-green2 { fill:#4d9d14; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-green2 { fill:#4d9d14; } }
+.wm-c-green {
+  fill: #3b6d11;
+}
+html[data-theme='dark'] .wm-c-green {
+  fill: #559e19;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-green {
+    fill: #559e19;
+  }
+}
 
-.wm-c-brown { fill:#633806; }
-html[data-theme="dark"] .wm-c-brown { fill:#d2770d; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-brown { fill:#d2770d; } }
+.wm-c-green2 {
+  fill: #27500a;
+}
+html[data-theme='dark'] .wm-c-green2 {
+  fill: #4d9d14;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-green2 {
+    fill: #4d9d14;
+  }
+}
 
-.wm-c-portugal { fill:#993C1D; }
-html[data-theme="dark"] .wm-c-portugal { fill:#c04b24; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-portugal { fill:#c04b24; } }
+.wm-c-brown {
+  fill: #633806;
+}
+html[data-theme='dark'] .wm-c-brown {
+  fill: #d2770d;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-brown {
+    fill: #d2770d;
+  }
+}
 
-.wm-c-greece { fill:#854F0B; }
-html[data-theme="dark"] .wm-c-greece { fill:#a6630e; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-c-greece { fill:#a6630e; } }
+.wm-c-portugal {
+  fill: #993c1d;
+}
+html[data-theme='dark'] .wm-c-portugal {
+  fill: #c04b24;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-portugal {
+    fill: #c04b24;
+  }
+}
 
-.wm-wash-fill { opacity:0.6; }
-html[data-theme="dark"] .wm-wash-fill { opacity:0.15; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-wash-fill { opacity:0.15; } }
+.wm-c-greece {
+  fill: #854f0b;
+}
+html[data-theme='dark'] .wm-c-greece {
+  fill: #a6630e;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-c-greece {
+    fill: #a6630e;
+  }
+}
 
-.wm-spirit-fill { opacity:0.8; }
-html[data-theme="dark"] .wm-spirit-fill { opacity:0.15; }
-@media (prefers-color-scheme: dark) { html[data-theme="auto"] .wm-spirit-fill { opacity:0.15; } }
+.wm-wash-fill {
+  opacity: 0.6;
+}
+html[data-theme='dark'] .wm-wash-fill {
+  opacity: 0.15;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-wash-fill {
+    opacity: 0.15;
+  }
+}
+
+.wm-spirit-fill {
+  opacity: 0.8;
+}
+html[data-theme='dark'] .wm-spirit-fill {
+  opacity: 0.15;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme='auto'] .wm-spirit-fill {
+    opacity: 0.15;
+  }
+}
