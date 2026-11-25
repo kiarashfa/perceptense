@@ -22,6 +22,8 @@ Under the hood, it is a static site built with Astro. The modules, their working
 
 The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
 
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 > [!NOTE]
 > This content is provided for educational and informational purposes only. It does not constitute professional, medical, legal, political, or psychological advice. The author makes no representations or warranties regarding the accuracy, completeness, or applicability of the information presented. Views on sensitive or debated topics reflect general educational summaries, not personal advocacy.
 
