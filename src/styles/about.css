@@ -54,6 +54,27 @@ body {
 }
 
 /* ============================================================
+       PRIVACY
+       ============================================================ */
+.privacy {
+  scroll-margin-top: 1.5rem;
+}
+.privacy .section-lede b {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+.privacy-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ============================================================
        TRY-IT: THIS-OR-THAT QUIZ (open, floating in page)
        ============================================================ */
 .tot {

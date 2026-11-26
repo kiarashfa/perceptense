@@ -3,8 +3,8 @@ import { site, base, path } from '../lib/site';
 import ThemeScript from '../components/ThemeScript.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ConsentBar from '../components/ConsentBar.astro';
 import { sharedCssHash } from '../lib/assets';
-import { GA_MEASUREMENT_ID } from 'astro:env/server';
 
 interface Props {
   title: string;
@@ -37,7 +37,6 @@ const {
 const canonical = new URL(pathname, Astro.site).href;
 // The one 1280x640 social image, written by `npm run brand`.
 const ogImageUrl = new URL(`${base}/og-image.jpg`, Astro.site).href;
-const analyticsId = GA_MEASUREMENT_ID;
 ---
 
 <!doctype html>
@@ -83,24 +82,6 @@ const analyticsId = GA_MEASUREMENT_ID;
     {structuredData.map((data) => (
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
-
-    {analyticsId && (
-      <>
-        <script
-          is:inline
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}
-        ></script>
-        <script is:inline define:vars={{ analyticsId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            window.dataLayer.push(arguments);
-          }
-          gtag('js', new Date());
-          gtag('config', analyticsId);
-        </script>
-      </>
-    )}
   </head>
 
   <body class={bodyClass}>
@@ -114,5 +95,6 @@ const analyticsId = GA_MEASUREMENT_ID;
     </main>
     <slot name="after-main" />
     <SiteFooter />
+    <ConsentBar />
   </body>
 </html>
