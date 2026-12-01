@@ -28,7 +28,7 @@ IBM Plex Sans is used on the home and about pages. The module pages use the visi
 
 **Icons, from Font Awesome Free.** 159 icons in `src/icons/` (157 solid and 2 brand icons), including the 50 module icons that are also kept in `public/assets/icons/`. They are drawn as single-color masks, and the module icons are also used as favicons. Font Awesome Free icons are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Copyright Fonticons, Inc. ([fontawesome.com](https://fontawesome.com), [Font Awesome Free license](https://fontawesome.com/license/free)). The icons are recolored and stripped of fixed sizes for use as masks. The same credit is kept in the site's icon stylesheets (`src/styles/icons-base.css`).
 
-**Country flags.** 197 PNG images (80 px wide) in `public/flags/`, used by the diplomacy module and downloaded from flagcdn.com.
+**Country flags.** 197 PNG images (80 px wide) in `public/flags/`, used by the diplomacy module. They are national flags, which are generally not subject to copyright. They were downloaded from [flagcdn.com](https://flagcdn.com/), the image service of [Flagpedia](https://flagpedia.net), which is linked here as the source.
 
 ## License texts
 
