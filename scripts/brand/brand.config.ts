@@ -17,7 +17,7 @@ export default {
   primary: '#4e99a3',
   secondary: '#e8d8b8',
   // The icon tile shown on the card.
-  icon: 'public/assets/favicons/icon-512.png',
+  icon: 'public/icon-512.png',
   bodyFont: 'Inter',
   fonts: [
     { family: 'Inter', file: 'scripts/brand/fonts/inter-600-normal.woff', weight: 600 },
