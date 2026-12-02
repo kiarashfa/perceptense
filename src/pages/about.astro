@@ -23,7 +23,7 @@ const structuredData = [
     author: { '@type': 'Person', name: site.author },
     about: {
       '@type': 'Course',
-      name: `${site.brand} — ${site.tagline}`,
+      name: `${site.brand} · ${site.tagline}`,
       url: new URL(path(), Astro.site).href,
       provider: { '@type': 'Person', name: site.author },
     },

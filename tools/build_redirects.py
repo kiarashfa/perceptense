@@ -28,7 +28,7 @@ TEMPLATE = """<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Moved — {title}</title>
+    <title>Moved · {title}</title>
     <link rel="canonical" href="{origin}{target}" />
     <meta http-equiv="refresh" content="0; url={target}" />
   </head>

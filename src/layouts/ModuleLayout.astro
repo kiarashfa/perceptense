@@ -45,7 +45,7 @@ const structuredData: unknown[] = [
     author: { '@type': 'Person', name: site.author },
     isPartOf: {
       '@type': 'Course',
-      name: `${site.brand} — ${site.tagline}`,
+      name: `${site.brand} · ${site.tagline}`,
       url: new URL(path(), Astro.site).href,
     },
     hasPart: mod.sections.map((s) => ({

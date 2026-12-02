@@ -43,7 +43,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'Course',
-    name: `${site.brand} — ${site.tagline}`,
+    name: `${site.brand} · ${site.tagline}`,
     description: site.description,
     url: home,
     provider: { '@type': 'Person', name: site.author },
@@ -66,7 +66,7 @@ const structuredData = [
 ---
 
 <BaseLayout
-  title={`${site.brand} — ${site.tagline}`}
+  title={`${site.brand} · ${site.tagline}`}
   description={site.description}
   pathname={pathname}
   bodyClass="home"
