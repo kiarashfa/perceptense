@@ -1,29 +1,125 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { path, pageTitle, counts } from '../lib/site';
+
+// One tile per module, in the module grid's own proportions, with one of them missing.
+const total = counts.modules;
+const COLS = 10;
+const MISSING = Math.min(23, total - 1);
+const tiles = Array.from({ length: total }, (_, i) => ({
+  i,
+  x: 24 + (i % COLS) * 39,
+  y: 90 + Math.floor(i / COLS) * 52,
+  opacity: 0.35 + ((i * 7) % 6) * 0.1,
+  missing: i === MISSING,
+}));
+const rows = Math.ceil(total / COLS);
+const captionY = 90 + rows * 52 + 24;
 ---
 
 <BaseLayout
-  title={pageTitle('Page not found')}
+  title={pageTitle('Not found')}
   description="There is no page at this address. Start again from the home page, the module list or the topics."
   pathname={path('404')}
   noindex
 >
-  <div class="page-wrap">
-    <h1>Page not found</h1>
-    <p class="lede">
-      There is no page at this address. Check the link, or pick up from one of these.
-    </p>
-    <ul class="topic-list">
-      <li>
-        <a href={path()}>Home</a>
-      </li>
-      <li>
-        <a href={path('modules')}>All {counts.modules} modules</a>
-      </li>
-      <li>
-        <a href={path('topics')}>Browse by topic</a>
-      </li>
-    </ul>
+  <div class="page-wrap nf">
+    <div class="nf-text">
+      <h1>Page not found</h1>
+      <p class="lede">
+        There is no page at this address. Check the link, or pick up from one of these.
+      </p>
+      <ul class="topic-list">
+        <li>
+          <a href={path()}>Home</a>
+        </li>
+        <li>
+          <a href={path('modules')}>All {counts.modules} modules</a>
+        </li>
+        <li>
+          <a href={path('topics')}>Browse by topic</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- The whole set of modules, with the one that is not on the shelf. -->
+    <svg viewBox={`0 0 440 ${captionY + 24}`} class="nf-art" aria-hidden="true">
+      <text x="24" y="60" font-size="13" letter-spacing="3" class="nf-label">
+        ALL {total} MODULES
+      </text>
+      <text x="416" y="60" font-size="13" text-anchor="end" class="nf-label">
+        {total - 1} here
+      </text>
+      {tiles.map((t) =>
+        t.missing ? (
+          <g>
+            <rect
+              x={t.x}
+              y={t.y}
+              width="32"
+              height="42"
+              rx="5"
+              fill="none"
+              stroke="var(--accent)"
+              stroke-width="2.5"
+              stroke-dasharray="4 4"
+            />
+            <text
+              x={t.x + 16}
+              y={t.y + 27}
+              text-anchor="middle"
+              font-size="16"
+              font-weight="700"
+              fill="var(--accent)"
+            >
+              ?
+            </text>
+          </g>
+        ) : (
+          <rect
+            x={t.x}
+            y={t.y}
+            width="32"
+            height="42"
+            rx="5"
+            fill="var(--accent)"
+            opacity={t.opacity}
+          />
+        ),
+      )}
+      <text x="24" y={captionY} font-size="14" class="nf-caption">
+        This one is not on the shelf.
+      </text>
+    </svg>
   </div>
 </BaseLayout>
+
+<style>
+  .nf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 2.5rem;
+    align-items: center;
+    min-height: 56vh;
+  }
+  .nf-art {
+    width: 100%;
+    height: auto;
+  }
+  .nf-label {
+    fill: var(--color-text-tertiary);
+  }
+  .nf-caption {
+    fill: var(--color-text-secondary);
+  }
+  @media (max-width: 720px) {
+    .nf {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      min-height: 0;
+    }
+    .nf-art {
+      max-width: 300px;
+    }
+  }
+</style>
