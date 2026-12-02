@@ -62,7 +62,7 @@ export function absolute(pathname: string, origin: string): string {
  * drop the descriptive half rather than being truncated mid-word.
  */
 export function pageTitle(name: string, detail?: string): string {
-  const suffix = ` | ${site.brand}`;
+  const suffix = ` · ${site.brand}`;
   const full = detail ? `${name}: ${detail}` : name;
   return (full.length + suffix.length <= 60 ? full : name) + suffix;
 }

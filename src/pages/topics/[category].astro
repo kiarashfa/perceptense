@@ -20,7 +20,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${category.label} | ${site.brand}`,
+    name: `${category.label} · ${site.brand}`,
     url: new URL(pathname, Astro.site).href,
     mainEntity: {
       '@type': 'ItemList',
