@@ -36,6 +36,9 @@ jobs:
           npm ci
           pip install -r tools/requirements.txt
 
+      - name: Static checks
+        run: npm run check
+
       - name: Build
         run: npm run build
 

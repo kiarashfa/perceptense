@@ -2,8 +2,12 @@
   "name": "perceptense",
   "type": "module",
   "version": "1.0.0",
-  "description": "Have a Sense About Everything — a free, self-directed course of interactive modules.",
+  "private": true,
+  "description": "Have a Sense About Everything: a free, self-directed course of interactive modules.",
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "npm run data && npm run icons && npm run css && astro build && npm run redirects && npm run search",
@@ -22,7 +26,7 @@
     "verify:visual": "node tools/visual/geometry.mjs",
     "shots": "node tools/visual/shoot.mjs",
     "icons": "python tools/build_icon_css.py",
-    "favicons": "node tools/build-favicons.mjs",
+    "brand:icons": "node tools/build-favicons.mjs",
     "icons:fetch": "python tools/build_icons.py && python tools/build_icon_css.py && python tools/wire_icons.py",
     "redirects": "python tools/build_redirects.py",
     "format": "prettier --write .",
