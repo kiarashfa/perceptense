@@ -26,16 +26,19 @@
     "icons:fetch": "python tools/build_icons.py && python tools/build_icon_css.py && python tools/wire_icons.py",
     "redirects": "python tools/build_redirects.py",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.4",
+    "@axe-core/playwright": "4.14.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "@playwright/test": "1.65.1",
     "astro": "^7.3.2",
     "pagefind": "^1.5.2",
     "pixelmatch": "^7.1.0",
-    "playwright-core": "^1.64.1",
+    "playwright-core": "1.65.1",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.6",
     "postcss-selector-parser": "^7.1.0",

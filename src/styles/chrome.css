@@ -241,6 +241,8 @@ html[data-resolved-theme='dark'] .theme-toggle .icon-moon {
   line-height: 1.7;
 }
 .topic-list a {
+  display: inline-block;
+  min-height: 24px; /* WCAG 2.2 target size */
   color: var(--color-text-primary);
   text-decoration: none;
 }

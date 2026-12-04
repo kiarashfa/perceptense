@@ -234,7 +234,7 @@ export function listPlace(rowHeight: number, visible = 2): Place {
     }
     item.style.visibility = '';
     item.style.transform = `translateY(${(o * rowHeight).toFixed(1)}px)`;
-    item.style.opacity = String(Math.max(0, 1 - a * 0.34));
+    item.style.opacity = String(Math.max(0, 1 - a * 0.1)); // far rows stay readable (4.5:1)
     item.style.zIndex = String(100 - Math.round(a * 10));
   };
 }

@@ -8,23 +8,23 @@ interface Props {
 
 const { heading = false } = Astro.props;
 const Word = heading ? 'h1' : 'div';
-const label = 'Perceptense, blend of perception and sense';
+const label = 'Perception + sense, the blend that makes Perceptense';
 ---
 
 <div class="etym-host">
   <div class="etym" data-etym>
     <Word
       class="etym-word"
-      aria-label={label}
       title="Click to split"
       role={heading ? undefined : 'button'}
       tabindex={heading ? undefined : '0'}
     >
-      <span class="etym-piece etym-left">
+      <span class="sr-only">{label}</span>
+      <span class="etym-piece etym-left" aria-hidden="true">
         Percept<span class="add">ion</span>
       </span>
-      <span class="etym-plus">+</span>
-      <span class="etym-piece etym-right">
+      <span class="etym-plus" aria-hidden="true">+</span>
+      <span class="etym-piece etym-right" aria-hidden="true">
         <span class="add">s</span>ense
       </span>
     </Word>

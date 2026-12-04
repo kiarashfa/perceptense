@@ -28,3 +28,5 @@ src/styles/icons/
 src/styles/icons-base.css
 
 __pycache__/
+tests/e2e/.results/
+tests/e2e/.report/
