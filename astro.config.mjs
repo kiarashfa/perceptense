@@ -13,8 +13,6 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      changefreq: 'monthly',
-      lastmod: new Date(),
       // Legacy .html addresses are redirect stubs, not content.
       filter: (page) => !/\.html$/.test(page),
     }),
