@@ -130,13 +130,17 @@ export function initConsent(id: string, bar: HTMLElement | null): void {
   if (!id || !bar || bar.dataset.consentReady) return;
   bar.dataset.consentReady = '1';
 
+  let hiding = 0;
   const show = () => {
+    // Reopened while it is still fading out: the pending hide must not close it again.
+    window.clearTimeout(hiding);
     bar.classList.remove('is-out');
     bar.hidden = false;
   };
   const hide = () => {
+    window.clearTimeout(hiding);
     bar.classList.add('is-out');
-    window.setTimeout(() => {
+    hiding = window.setTimeout(() => {
       bar.hidden = true;
       bar.classList.remove('is-out');
     }, 250);
