@@ -26,7 +26,6 @@
     "verify:visual": "node tools/visual/geometry.mjs",
     "shots": "node tools/visual/shoot.mjs",
     "icons": "python tools/build_icon_css.py",
-    "brand:icons": "node tools/build-favicons.mjs",
     "icons:fetch": "python tools/build_icons.py && python tools/build_icon_css.py && python tools/wire_icons.py",
     "redirects": "python tools/build_redirects.py",
     "format": "prettier --write .",

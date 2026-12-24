@@ -31,11 +31,12 @@
   margin: 0 auto;
   padding: 14px 1.5rem 0;
 }
+/* The logo stands for the P, on the line of the other letters. */
 .site-brand {
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 15px;
+  align-items: baseline;
+  font-size: 21px;
+  line-height: 1;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--color-text-primary);
@@ -46,10 +47,12 @@
   color: var(--accent);
 }
 .site-mark {
+  position: relative;
+  top: 0.24em;
   display: block;
-  width: 21px;
-  height: 21px;
-  border-radius: 6px;
+  width: 1.38em;
+  height: 1.38em;
+  margin-right: -0.07em;
 }
 
 .site-nav {
@@ -323,6 +326,9 @@ html[data-resolved-theme='dark'] .theme-toggle .icon-moon {
   .site-head {
     flex-wrap: wrap;
     gap: 10px;
+  }
+  .site-brand {
+    font-size: 16.5px;
   }
   .module-pager {
     grid-template-columns: 1fr;
